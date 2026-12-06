@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLASTONE — Plastic. Reimagined as Stone.</title>
+  <meta name="description" content="PLASTONE — Architectural interlocking paving engineered from 70% recycled plastic, 15% crushed ceramic, and 15% natural sand. Tested to 510.2 kN." />
+  <link rel="icon" type="image/png" href="./public/images/plastone-logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --bg-alt: #EFECE5;
+      --surface: #FFFFFF;
+      --dark-band: #0E1512;
+      --dark-surface: #141E1A;
+      --dark-border: rgba(255, 255, 255, 0.12);
+      --border: #DEDAD0;
+      --border-strong: #C5C0B4;
+      --ink: #121417;
+      --muted: #5A5F69;
+      --forest: #1B4332;
+      --forest-ink: #FFFFFF;
+      --forest-soft: rgba(27, 67, 50, 0.08);
+      --terra: #C9522F;
+      --terra-soft: rgba(201, 82, 47, 0.09);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: light;
+    }
+    html.dark {
+      --bg: #0C0E11;
+      --bg-alt: #111419;
+      --surface: #151920;
+      --dark-band: #080A0C;
+      --dark-surface: #10141A;
+      --dark-border: rgba(255, 255, 255, 0.10);
+      --border: #232833;
+      --border-strong: #353C4B;
+      --ink: #F2F3F5;
+      --muted: #8E96A4;
+      --forest: #34D399;
+      --forest-ink: #0C0E11;
+      --forest-soft: rgba(52, 211, 153, 0.10);
+      --terra: #E86F4B;
+      --terra-soft: rgba(232, 111, 75, 0.13);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body {
+      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.65;
+      overflow-x: hidden; transition: background .35s ease, color .35s ease;
+    }
+    /* Ultra-subtle mineral limestone texture */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    html[lang="ar"] body, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 {
+      font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; letter-spacing: 0 !important;
+    }
+    html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    html[lang="en"] .serif-italic { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    .wrap { max-width: 1380px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+    img { display: block; max-width: 100%; }
+    button, input, a { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    a { text-decoration: none; }
+    :focus-visible { outline: 1.5px solid var(--terra); outline-offset: 3px; }
+
+    /* Single-tone architectural reading progress hairline */
+    #progress {
+      position: fixed; inset-inline: 0; top: 0; height: 2px; z-index: 100;
+      background: var(--terra); transform-origin: left; transform: scaleX(0);
+      will-change: transform; pointer-events: none;
+    }
+    html[dir="rtl"] #progress { transform-origin: right; }
+
+    /* Header: Transparent over cinematic hero -> frosted solid on scroll */
+    header {
+      position: fixed; inset-inline: 0; top: 0; z-index: 60;
+      color: #F6F4EF; border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(10,14,12,0.58) 0%, rgba(10,14,12,0.0) 100%);
+      transition: background .4s var(--ease), color .3s, border-color .35s, backdrop-filter .35s;
+    }
+    header.scrolled {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+    .nav-bar { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand img { height: 36px; width: auto; object-fit: contain; transition: transform .4s var(--ease); }
+    .brand:hover img { transform: scale(1.06); }
+    .brand-word { font-family: 'Space Grotesk', sans-serif !important; font-weight: 700; font-size: 1.02rem; letter-spacing: .2em !important; line-height: 1; display: block; }
+    .brand-sub { font-size: .64rem; opacity: .7; letter-spacing: .04em; display: block; margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); }
+    .nav-links a { position: relative; font-size: .82rem; font-weight: 500; opacity: .82; transition: opacity .25s; padding-block: 4px; }
+    .nav-links a::after {
+      content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1px; background: currentColor;
+      transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+    }
+    html[dir="rtl"] .nav-links a::after { transform-origin: right; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-pill {
+      display: inline-flex; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 24%, transparent);
+      border-radius: 2px; overflow: hidden; font-size: .7rem; font-weight: 600;
+    }
+    .lang-pill button { padding: 6px 10px; opacity: .68; transition: .2s; }
+    .lang-pill button.active { opacity: 1; background: currentColor; }
+    .lang-pill button.active span { color: #0E1512; }
+    header.scrolled .lang-pill button.active span { color: var(--bg); }
+    .nav-ico {
+      width: 34px; height: 34px; border-radius: 2px; display: grid; place-items: center;
+      border: 1px solid color-mix(in srgb, currentColor 24%, transparent); opacity: .85; transition: .25s;
+    }
+    .nav-ico:hover { opacity: 1; border-color: currentColor; }
+    .nav-cta {
+      padding: 9px 18px; border-radius: 2px; font-size: .78rem; font-weight: 600; letter-spacing: .03em;
+      background: #F6F4EF; color: #121417; transition: background .25s, color .25s, transform .25s var(--ease);
+    }
+    .nav-cta:hover { background: var(--terra); color: #fff; }
+    header.scrolled .nav-cta { background: var(--ink); color: var(--bg); }
+    header.scrolled .nav-cta:hover { background: var(--terra); color: #fff; }
+    .mob-btn { display: none; }
+    .mob-drawer {
+      display: none; background: var(--bg); color: var(--ink);
+      border-top: 1px solid var(--border); padding: 18px clamp(20px, 4vw, 56px) 26px;
+    }
+    .mob-drawer.open { display: grid; gap: 4px; }
+    .mob-drawer a { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .96rem; font-weight: 500; }
+
+    /* Architectural Buttons */
+    .a-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 28px; border-radius: 2px; font-size: .85rem; font-weight: 600; letter-spacing: .02em;
+      transition: background .28s var(--ease), color .28s, border-color .28s, transform .28s var(--ease);
+    }
+    .a-btn:hover { transform: translateY(-1px); }
+    .a-btn svg { transition: transform .3s var(--ease); }
+    .a-btn:hover svg.arr { transform: translateX(3px); }
+    html[dir="rtl"] .a-btn svg.arr { transform: scaleX(-1); }
+    html[dir="rtl"] .a-btn:hover svg.arr { transform: scaleX(-1) translateX(3px); }
+    .a-btn-light { background: #F6F4EF; color: #111417; }
+    .a-btn-light:hover { background: var(--terra); color: #fff; }
+    .a-btn-glass { border: 1px solid rgba(255,255,255,0.42); color: #F6F4EF; backdrop-filter: blur(8px); background: rgba(255,255,255,0.06); }
+    .a-btn-glass:hover { background: rgba(255,255,255,0.16); border-color: #fff; }
+    .a-btn-dark { background: var(--ink); color: var(--bg); }
+    .a-btn-dark:hover { background: var(--terra); color: #fff; }
+    .a-btn-terra { background: var(--terra); color: #fff; }
+    .a-btn-terra:hover { filter: brightness(1.08); }
+    .a-btn-forest { background: var(--forest); color: var(--forest-ink); }
+    .a-btn-forest:hover { filter: brightness(1.1); }
+    .a-btn-line { border: 1px solid var(--border-strong); color: var(--ink); background: transparent; }
+    .a-btn-line:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+    /* ================================================================
+       00 / FULL-BLEED CINEMATIC HERO (100svh)
+       ================================================================ */
+    .hero {
+      position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden; background: #0B100D; color: #F6F4EF; padding-top: 112px;
+    }
+    .hero-media { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+    .hero-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%;
+      opacity: 0; transform: scale(1.08); transition: opacity 1.1s ease, transform 7s var(--ease);
+    }
+    .hero-slide.active { opacity: 1; transform: scale(1.0); }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(9,13,11,0.58) 0%, rgba(9,13,11,0.22) 38%, rgba(9,13,11,0.68) 72%, rgba(9,13,11,0.92) 100%),
+        linear-gradient(90deg, rgba(9,13,11,0.48) 0%, transparent 58%);
+    }
+    html[dir="rtl"] .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(9,13,11,0.58) 0%, rgba(9,13,11,0.22) 38%, rgba(9,13,11,0.68) 72%, rgba(9,13,11,0.92) 100%),
+        linear-gradient(270deg, rgba(9,13,11,0.52) 0%, transparent 58%);
+    }
+    .hero-content { position: relative; z-index: 2; padding-bottom: clamp(32px, 5vh, 56px); }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; align-items: end; }
+    .hero-kicker {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,244,239,.78);
+      display: inline-flex; align-items: center; gap: 12px; margin-bottom: 22px;
+    }
+    .hero-kicker::before { content: ""; width: 28px; height: 1px; background: var(--terra); }
+    .line-mask { overflow: hidden; display: block; }
+    .line-inner {
+      display: block; transform: translateY(106%); opacity: 0;
+      animation: lineRise .95s var(--ease) forwards;
+    }
+    .line-inner.d1 { animation-delay: .08s; }
+    .line-inner.d2 { animation-delay: .19s; }
+    .line-inner.d3 { animation-delay: .30s; }
+    @keyframes lineRise { to { transform: translateY(0); opacity: 1; } }
+
+    h1 {
+      font-size: clamp(2.45rem, 5.7vw, 5.15rem); font-weight: 600;
+      line-height: 1.07; letter-spacing: -.03em; color: #F6F4EF; max-width: 16ch;
+    }
+    html[lang="ar"] h1 { font-size: clamp(2.25rem, 4.9vw, 4.35rem); line-height: 1.18; font-weight: 700; max-width: 18ch; }
+    .hero-sub { font-size: clamp(.95rem, 1.25vw, 1.08rem); color: rgba(246,244,239,.8); line-height: 1.75; max-width: 44ch; font-weight: 300; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+    /* Minimal scene switcher bottom-end */
+    .scene-switcher { display: flex; gap: 18px; margin-top: 26px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 14px; }
+    .sc-btn { position: relative; font-size: .72rem; opacity: .55; transition: opacity .25s; text-align: start; padding-bottom: 6px; }
+    .sc-btn:hover, .sc-btn.active { opacity: 1; }
+    .sc-btn::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1.5px; background: var(--terra); transform: scaleX(0); transform-origin: left; }
+    .sc-btn.active::after { animation: scProg 6.2s linear forwards; }
+    @keyframes scProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* Bottom Hero Telemetry Ledger */
+    .hero-ledger {
+      position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.16);
+      background: rgba(9,13,11,0.34); backdrop-filter: blur(12px);
+    }
+    .ledger-row { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .ledger-cell { padding: 20px 24px; border-inline-end: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 3px; }
+    .ledger-cell:first-child { padding-inline-start: 0; }
+    .ledger-cell:last-child { border-inline-end: 0; }
+    .ledger-val { font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 500; color: #F6F4EF; }
+    .ledger-lbl { font-size: .72rem; color: rgba(246,244,239,.62); letter-spacing: .02em; }
+
+    /* Quiet Hairline Marquee */
+    .mq { overflow: hidden; border-bottom: 1px solid var(--border); background: var(--surface); padding: 15px 0; direction: ltr; position: relative; }
+    .mq-track { display: flex; width: max-content; gap: 44px; animation: mq 42s linear infinite; will-change: transform; }
+    .mq:hover .mq-track { animation-play-state: paused; }
+    @keyframes mq { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+    .mq-grp { display: flex; align-items: center; gap: 44px; flex-shrink: 0; }
+    .mq-el { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .mq-num { font-size: .74rem; font-weight: 600; color: var(--forest); }
+    .mq-txt { font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .mq-sep { width: 1px; height: 12px; background: var(--border); margin-inline-start: 20px; }
+
+    /* Section Architecture (Generous rhythm + crisp index label) */
+    section.ed-sec { padding: clamp(76px, 9.5vw, 132px) 0; border-bottom: 1px solid var(--border); scroll-margin-top: 76px; }
+    section.ed-sec.alt { background: var(--bg-alt); }
+    section.ed-sec.obsidian { background: var(--dark-band); color: #F2F3F5; border-bottom-color: var(--dark-border); }
+    section.ed-sec.obsidian .muted { color: rgba(242,243,245,.62); }
+    .sec-index {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: clamp(36px, 5vw, 64px);
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+    }
+    section.ed-sec.obsidian .sec-index { border-bottom-color: var(--dark-border); color: rgba(242,243,245,.58); }
+    .sec-index strong { color: var(--terra); font-weight: 600; }
+    h2 { font-size: clamp(1.95rem, 3.8vw, 3.35rem); font-weight: 600; line-height: 1.1; letter-spacing: -.028em; }
+    html[lang="ar"] h2 { line-height: 1.22; font-weight: 700; }
+    .muted { color: var(--muted); }
+    .g12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(24px, 3vw, 48px); }
+    .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; }
+    .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+
+    /* Image Curtain Reveal */
+    .curtain { position: relative; overflow: hidden; background: #141917; border-radius: 3px; }
+    .curtain img {
+      width: 100%; height: 100%; object-fit: cover;
+      clip-path: inset(8% 0 0 0); transform: scale(1.07); opacity: .75;
+      transition: clip-path 1s var(--ease), transform 1.2s var(--ease), opacity .7s ease;
+    }
+    .curtain.in img { clip-path: inset(0 0 0 0); transform: scale(1); opacity: 1; }
+    .curtain.zoom-hover:hover img { transform: scale(1.045); transition: transform .8s var(--ease); }
+
+    /* Subtle text reveal */
+    .rv { opacity: 0; transform: translateY(26px); transition: opacity .75s var(--ease), transform .85s var(--ease); }
+    .rv.in { opacity: 1; transform: translateY(0); }
+
+    /* Hairline Swiss Ledger Grids (NO puffy card soup!) */
+    .hair-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .hair-grid-3 > div { padding: 34px 28px; border-inline-end: 1px solid var(--border); transition: background .3s; }
+    .hair-grid-3 > div:first-child { padding-inline-start: 0; }
+    .hair-grid-3 > div:last-child { border-inline-end: 0; }
+    .hair-grid-3 > div:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+    .hair-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--dark-border); }
+    .hair-grid-4 > div { padding: 26px 22px; border-inline-end: 1px solid var(--dark-border); }
+    .hair-grid-4 > div:first-child { padding-inline-start: 0; }
+    .hair-grid-4 > div:last-child { border-inline-end: 0; }
+
+    /* 02 / Sticky Scrollytelling on Deep Obsidian Band */
+    .sc-sticky { position: sticky; top: 104px; }
+    .sc-frame { position: relative; aspect-ratio: 4/4.35; overflow: hidden; border-radius: 3px; background: #090E0C; border: 1px solid var(--dark-border); }
+    .sc-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .65s ease, transform 1s var(--ease); }
+    .sc-frame img.active { opacity: 1; transform: scale(1); }
+    .sc-hud {
+      position: absolute; inset-inline: 0; bottom: 0; padding: 20px 24px;
+      background: linear-gradient(180deg, transparent, rgba(8,12,10,.92) 38%);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .sc-step {
+      padding: 38px 0; border-top: 1px solid var(--dark-border); cursor: pointer;
+      opacity: .38; transition: opacity .4s var(--ease), border-color .4s;
+    }
+    .sc-step:last-child { border-bottom: 1px solid var(--dark-border); }
+    .sc-step:hover { opacity: .75; }
+    .sc-step.active { opacity: 1; border-top-color: var(--terra); }
+    .sc-step h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 600; margin-top: 14px; color: #F6F4EF; }
+    .sc-step p { color: rgba(242,243,245,.68); margin-top: 12px; font-size: .95rem; max-width: 50ch; line-height: 1.75; }
+    .sc-bullets { list-style: none; margin-top: 18px; display: grid; gap: 7px; font-size: .84rem; color: rgba(242,243,245,.82); }
+    .sc-bullets li { display: flex; gap: 10px; align-items: baseline; }
+    .sc-bullets li::before { content: "—"; color: var(--terra); font-family: 'JetBrains Mono', monospace; }
+
+    /* 03 / Architectural Underline Tabs (B2B / B2C) */
+    .tab-bar { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-top: 38px; }
+    .tab-item {
+      position: relative; flex: 1; max-width: 380px; padding: 20px 0 18px; text-align: start;
+      opacity: .52; transition: opacity .3s; padding-inline-end: 24px;
+    }
+    .tab-item::after {
+      content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px;
+      background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+    }
+    html[dir="rtl"] .tab-item::after { transform-origin: right; }
+    .tab-item:hover { opacity: .85; }
+    .tab-item.active { opacity: 1; }
+    .tab-item.active::after { transform: scaleX(1); background: var(--terra); }
+    .tab-item strong { display: block; font-size: clamp(1rem, 1.5vw, 1.22rem); font-weight: 600; margin-top: 4px; }
+    .tab-item small { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
+    .swap-in { animation: swapIn .5s var(--ease); }
+    @keyframes swapIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    /* Spec Ledger Table */
+    .spec-ledger { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--border); }
+    .spec-row { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .spec-row:nth-child(odd) { padding-inline-end: 24px; border-inline-end: 1px solid var(--border); }
+    .spec-row:nth-child(even) { padding-inline-start: 24px; }
+    .spec-num { font-size: clamp(1.55rem, 2.5vw, 2.2rem); font-weight: 500; margin-top: 8px; line-height: 1.1; }
+
+    /* Square Stone Material Swatches (B2C) */
+    .stone-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+    .stone-sw { text-align: start; transition: transform .25s var(--ease); }
+    .stone-sw:hover { transform: translateY(-2px); }
+    .stone-chip {
+      aspect-ratio: 1/1; border-radius: 2px; overflow: hidden; border: 1px solid var(--border);
+      position: relative; transition: border-color .2s;
+    }
+    .stone-chip img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s var(--ease); }
+    .stone-sw:hover .stone-chip img { transform: scale(1.1); }
+    .stone-sw.active .stone-chip { border: 2px solid var(--terra); }
+    .stone-sw span { display: block; font-size: .7rem; font-weight: 500; margin-top: 6px; color: var(--muted); line-height: 1.3; }
+    .stone-sw.active span { color: var(--ink); font-weight: 600; }
+
+    .seg-mini { display: inline-flex; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; font-size: .73rem; font-weight: 600; }
+    .seg-mini button { padding: 7px 14px; color: var(--muted); background: var(--surface); transition: .2s; }
+    .seg-mini button.active { background: var(--ink); color: var(--bg); }
+
+    /* 04 / Interactive Before / After Curtain */
+    .ba-stage {
+      position: relative; aspect-ratio: 16/8.6; width: 100%; overflow: hidden; border-radius: 3px;
+      cursor: ew-resize; user-select: none; touch-action: none; direction: ltr; background: #101513;
+      border: 1px solid var(--border);
+    }
+    .ba-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-after { position: absolute; inset: 0; clip-path: inset(0 45% 0 0); will-change: clip-path; pointer-events: none; }
+    .ba-tag {
+      position: absolute; bottom: 20px; z-index: 3; padding: 7px 14px; border-radius: 2px;
+      font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      backdrop-filter: blur(12px); pointer-events: none;
+    }
+    .ba-tag.l { left: 20px; background: rgba(14,21,18,.82); color: #F6F4EF; border-inline-start: 2px solid #34D399; }
+    .ba-tag.r { right: 20px; background: rgba(14,21,18,.72); color: rgba(246,244,239,.82); border-inline-end: 2px solid rgba(255,255,255,.35); }
+    .ba-rule { position: absolute; inset-block: 0; left: 55%; width: 1.5px; background: #fff; z-index: 4; pointer-events: none; box-shadow: 0 0 24px rgba(0,0,0,.6); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 48px; height: 48px; border-radius: 999px; background: #F6F4EF; color: #121417;
+      display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.45);
+      transition: transform .2s var(--ease), background .2s, color .2s;
+    }
+    .ba-stage:hover .ba-handle, .ba-stage.drag .ba-handle { background: var(--terra); color: #fff; transform: translate(-50%,-50%) scale(1.08); }
+
+    /* Comparison Ledger */
+    .cmp-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); gap: 6px; margin-top: 56px; }
+    .cmp-tab {
+      position: relative; padding: 14px 20px; font-size: .84rem; font-weight: 500; color: var(--muted); transition: color .25s;
+    }
+    .cmp-tab::after { content:""; position:absolute; inset-inline:0; bottom:-1px; height:2px; background:var(--terra); transform:scaleX(0); transition:transform .35s var(--ease); }
+    .cmp-tab:hover { color: var(--ink); }
+    .cmp-tab.active { color: var(--ink); font-weight: 600; }
+    .cmp-tab.active::after { transform: scaleX(1); }
+    .bar-rail { height: 10px; background: var(--bg-alt); border: 1px solid var(--border); overflow: hidden; margin-top: 12px; border-radius: 1px; }
+    .bar-val { height: 100%; transition: width .75s var(--ease); }
+    .bar-p { background: var(--forest); }
+    .bar-c { background: var(--border-strong); }
+    table.ledger-tbl { width: 100%; border-collapse: collapse; min-width: 540px; font-size: .86rem; }
+    table.ledger-tbl th { padding: 14px 16px; border-bottom: 1px solid var(--border-strong); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: start; }
+    table.ledger-tbl td { padding: 17px 16px; border-bottom: 1px solid var(--border); text-align: start; }
+    table.ledger-tbl tbody tr { cursor: pointer; transition: background .2s; }
+    table.ledger-tbl tbody tr:hover { background: var(--bg-alt); }
+    table.ledger-tbl tbody tr.active { background: var(--terra-soft); }
+
+    /* 05 / Precision Calculator (Obsidian Workbench) */
+    input[type="range"].arch-range { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: rgba(255,255,255,.22); outline: none; cursor: pointer; }
+    input[type="range"].arch-range::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 999px;
+      background: var(--terra); border: 3px solid #0E1512; transition: transform .2s var(--ease);
+    }
+    input[type="range"].arch-range::-webkit-slider-thumb:hover { transform: scale(1.28); }
+    input[type="range"].arch-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: var(--terra); border: 3px solid #0E1512; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--dark-border); }
+    .kpi-cell { padding: 30px 26px; border-bottom: 1px solid var(--dark-border); }
+    .kpi-cell:nth-child(odd) { border-inline-end: 1px solid var(--dark-border); padding-inline-start: 0; }
+    .kpi-num { font-size: clamp(2rem, 3.6vw, 3.15rem); font-weight: 500; line-height: 1.05; margin-top: 12px; letter-spacing: -.03em; }
+    .preset-chip { padding: 6px 11px; border: 1px solid var(--dark-border); font-size: .72rem; color: rgba(242,243,245,.66); transition: .2s; border-radius: 2px; }
+    .preset-chip:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+    .preset-chip.active { border-color: var(--terra); color: #fff; background: rgba(201,82,47,.2); }
+    .grade-row {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0;
+      border-bottom: 1px solid var(--dark-border); text-align: start; opacity: .55; transition: opacity .25s, border-color .25s;
+    }
+    .grade-row:hover { opacity: .88; }
+    .grade-row.active { opacity: 1; border-bottom-color: #34D399; }
+
+    /* 07 / Form & Swiss Monochrome Social Directory */
+    .u-field { margin-bottom: 24px; }
+    .u-field label { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+    .u-field input {
+      width: 100%; padding: 13px 0; background: transparent; border: 0; border-bottom: 1px solid var(--border-strong);
+      font-size: .98rem; color: var(--ink); outline: none; transition: border-color .25s; border-radius: 0;
+    }
+    .u-field input:focus { border-bottom-color: var(--terra); }
+    .dir-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .dir-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 24px 22px; border-inline-end: 1px solid var(--border);
+      transition: background .25s, color .25s;
+    }
+    .dir-link:first-child { padding-inline-start: 0; }
+    .dir-link:last-child { border-inline-end: 0; }
+    .dir-link:hover { background: var(--surface); color: var(--terra); }
+    .dir-link .d-arrow { transition: transform .3s var(--ease); }
+    .dir-link:hover .d-arrow { transform: translate(3px, -3px); }
+
+    .hidden { display: none !important; }
+    .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(9,13,11,.78); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal-sheet { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 3px; max-width: 780px; width: 100%; max-height: 90vh; overflow: auto; padding: 36px; }
+
+    @media (max-width: 1020px) {
+      .nav-links, .nav-cta { display: none; }
+      .mob-btn { display: grid; }
+      .c3, .c4, .c5, .c6, .c7, .c8 { grid-column: span 12; }
+      .sc-sticky { position: static; margin-bottom: 24px; }
+      .ledger-row { grid-template-columns: repeat(2, 1fr); }
+      .ledger-cell:nth-child(2) { border-inline-end: 0; }
+      .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,.12); }
+      .ledger-cell:nth-child(3) { padding-inline-start: 0; }
+      .hair-grid-3, .hair-grid-4, .dir-row, .spec-ledger, .kpi-grid { grid-template-columns: 1fr; }
+      .hair-grid-3 > div, .hair-grid-4 > div, .dir-link, .spec-row:nth-child(odd), .kpi-cell:nth-child(odd) { border-inline-end: 0; padding-inline: 0; border-bottom: 1px solid var(--border); }
+      .hair-grid-4 > div, .kpi-cell:nth-child(odd) { border-bottom-color: var(--dark-border); }
+      .spec-row:nth-child(even) { padding-inline-start: 0; }
+      .stone-swatches { grid-template-columns: repeat(3, 1fr); }
+      .ba-stage { aspect-ratio: 4/3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mq-track, .sc-btn.active::after { animation: none !important; }
+      .curtain img, .rv, .line-inner { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #tds-sheet, #tds-sheet * { visibility: visible; }
+      #tds-sheet { position: fixed; inset: 0; background: #fff; color: #121417; border: 0; max-height: none; overflow: visible; padding: 24px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Architectural Header -->
+  <header id="hdr">
+    <div class="wrap nav-bar">
+      <a href="#top" class="brand">
+        <img src="./public/images/plastone-logo-mark.png" alt="PLASTONE" />
+        <div>
+          <span class="brand-word">PLASTONE</span>
+          <span class="brand-sub" data-t="tagline"></span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#evolution" data-t="nEvo"></a>
+        <a href="#process" data-t="nProc"></a>
+        <a href="#systems" data-t="nSys"></a>
+        <a href="#comparison" data-t="nCmp"></a>
+        <a href="#calculator" data-t="nCalc"></a>
+        <a href="#contact" data-t="nCont"></a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button id="l-ar" class="active" onclick="setLang('ar')"><span>AR</span></button>
+          <button id="l-en" onclick="setLang('en')"><span>EN</span></button>
+        </div>
+        <button class="nav-ico" id="th-btn" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+        <a href="#sample-form" class="nav-cta" data-t="nCta"></a>
+        <button class="nav-ico mob-btn" onclick="toggleMob()" aria-label="Menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18M3 16h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-drawer" class="mob-drawer">
+      <a href="#evolution" onclick="toggleMob()" data-t="nEvo"></a>
+      <a href="#process" onclick="toggleMob()" data-t="nProc"></a>
+      <a href="#systems" onclick="toggleMob()" data-t="nSys"></a>
+      <a href="#comparison" onclick="toggleMob()" data-t="nCmp"></a>
+      <a href="#calculator" onclick="toggleMob()" data-t="nCalc"></a>
+      <a href="#contact" onclick="toggleMob()" data-t="nCont"></a>
+      <a href="#sample-form" onclick="toggleMob()" style="color:var(--terra);font-weight:700;border:0" data-t="nCta"></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 00 / FULL-BLEED CINEMATIC HERO -->
+    <section id="top" class="hero">
+      <div class="hero-media" id="hero-media">
+        <img class="hero-slide active" id="hs-0" src="./public/images/hero-cinematic-wide.jpg" alt="Minimalist Egyptian luxury villa courtyard paved with PLASTONE slate-cobalt and terracotta hexagonal interlocking stone" />
+        <img class="hero-slide" id="hs-1" src="./public/images/commercial-plaza-wide.jpg" alt="Contemporary commercial business plaza paved with PLASTONE speckled sage and sand terrazzo puzzle pavers" />
+        <img class="hero-slide" id="hs-2" src="./public/images/hero-editorial.jpg" alt="Macro natural-light architectural study of beveled PLASTONE cobalt and terracotta hexagonal interlocking paving stones" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero-content">
+        <div class="hero-grid">
+          <div class="c7">
+            <div class="hero-kicker mono" data-t="hKick"></div>
+            <h1>
+              <span class="line-mask"><span class="line-inner d1" data-t="hL1"></span></span>
+              <span class="line-mask"><span class="line-inner d2 serif-italic" style="color:#E9A183" data-t="hL2"></span></span>
+              <span class="line-mask"><span class="line-inner d3" data-t="hL3"></span></span>
+            </h1>
+          </div>
+          <div class="c5">
+            <p class="hero-sub" data-t="hSub"></p>
+            <div class="hero-actions">
+              <button class="a-btn a-btn-light" onclick="jumpTrack('b2b')">
+                <span data-t="ctaB2B"></span>
+                <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <button class="a-btn a-btn-glass" onclick="jumpTrack('b2c')">
+                <span data-t="ctaB2C"></span>
+              </button>
+            </div>
+            <div class="scene-switcher" id="scene-sw"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ledger">
+        <div class="wrap ledger-row">
+          <div class="ledger-cell">
+            <span class="ledger-val mono">510.2 kN</span>
+            <span class="ledger-lbl" data-t="hl1"></span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-val mono">70 / 15 / 15</span>
+            <span class="ledger-lbl" data-t="hl2"></span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-val mono">&lt; 0.2%</span>
+            <span class="ledger-lbl" data-t="hl3"></span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-val mono">−40%</span>
+            <span class="ledger-lbl" data-t="hl4"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Architectural Ticker -->
+    <div class="mq" aria-label="Specifications">
+      <div class="mq-track" id="mq-track"></div>
+    </div>
+
+    <!-- 01 / MATERIAL MANIFESTO & 3-ITERATION R&D EVOLUTION -->
+    <section id="evolution" class="ed-sec">
+      <div class="wrap">
+        <div class="sec-index mono">
+          <span><strong>01</strong> / <span data-t="s1Tag"></span></span>
+          <span>PROTOTYPE R&amp;D · EGYPT</span>
+        </div>
+        <div class="g12" style="align-items:end;margin-bottom:56px">
+          <div class="c7 rv">
+            <h2 data-t="s1Title"></h2>
+          </div>
+          <div class="c5 rv" style="transition-delay:.1s">
+            <p class="muted" style="font-size:.98rem;line-height:1.8" data-t="s1Body"></p>
+          </div>
+        </div>
+
+        <div class="hair-grid-3 rv" id="rd-grid"></div>
+      </div>
+    </section>
+
+    <!-- 02 / STICKY SCROLLYTELLING ON DEEP OBSIDIAN BAND -->
+    <section id="process" class="ed-sec obsidian">
+      <div class="wrap">
+        <div class="sec-index mono">
+          <span><strong>02</strong> / <span data-t="s2Tag"></span></span>
+          <span>FROM WASTE TO LOAD-BEARING</span>
+        </div>
+        <div class="g12" style="margin-bottom:54px;align-items:end">
+          <div class="c7 rv"><h2 style="color:#F6F4EF" data-t="s2Title"></h2></div>
+          <div class="c5 rv"><p class="muted" data-t="s2Sub"></p></div>
+        </div>
+
+        <div class="g12" style="align-items:start">
+          <div class="c6 sc-sticky">
+            <div class="sc-frame">
+              <img id="pimg-0" class="active" src="./public/images/process-factory-real.jpg" alt="Thermal compression facility and shredded blue recycled HDPE flakes" />
+              <img id="pimg-1" src="./public/images/b2b-puzzle-interlock.jpg" alt="Precision interlocking terrazzo pavers" />
+              <img id="pimg-2" src="./public/images/after-plastone-luxury.jpg" alt="Hydrophobic PLASTONE paving with beading water droplets" />
+              <div class="sc-hud">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <span id="hud-tag" class="mono" style="font-size:.7rem;letter-spacing:.12em;color:#34D399"></span>
+                  <span id="hud-val" class="mono" style="font-size:.78rem;color:#F6F4EF"></span>
+                </div>
+                <div id="hud-svg"></div>
+              </div>
+            </div>
+          </div>
+          <div class="c6" id="sc-steps"></div>
+        </div>
+
+        <div style="margin-top:80px" class="rv">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:20px">
+            <span class="mono" style="font-size:.72rem;letter-spacing:.14em;color:rgba(242,243,245,.6)" data-t="lcLbl"></span>
+            <span class="mono" style="font-size:.7rem;color:#34D399" data-t="piezo"></span>
+          </div>
+          <div class="hair-grid-4" id="lc-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / DUAL-TRACK MATERIAL MONOGRAPH (B2B / B2C) -->
+    <section id="systems" class="ed-sec">
+      <div class="wrap">
+        <div class="sec-index mono">
+          <span><strong>03</strong> / <span data-t="s3Tag"></span></span>
+          <span>PS-HEX · PS-PZL SERIES</span>
+        </div>
+        <div class="g12" style="align-items:end">
+          <div class="c7 rv"><h2 data-t="s3Title"></h2></div>
+          <div class="c5 rv"><p class="muted" data-t="s3Sub"></p></div>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button id="t-b2b" class="tab-item active" role="tab" aria-selected="true" onclick="setTrack('b2b')">
+            <span class="mono" style="font-size:.68rem;color:var(--terra)">01 · B2B</span>
+            <strong data-t="tabB2B"></strong>
+            <small data-t="tabB2BSub"></small>
+          </button>
+          <button id="t-b2c" class="tab-item" role="tab" aria-selected="false" onclick="setTrack('b2c')">
+            <span class="mono" style="font-size:.68rem;color:var(--terra)">02 · B2C</span>
+            <strong data-t="tabB2C"></strong>
+            <small data-t="tabB2CSub"></small>
+          </button>
+        </div>
+
+        <div id="track-stage" style="margin-top:48px"></div>
+      </div>
+    </section>
+
+    <!-- 04 / FIELD PROOF (BEFORE / AFTER) & COMPARISON LEDGER -->
+    <section id="comparison" class="ed-sec alt">
+      <div class="wrap">
+        <div class="sec-index mono">
+          <span><strong>04</strong> / <span data-t="s4Tag"></span></span>
+          <span>PLASTONE VS. PORTLAND CEMENT</span>
+        </div>
+        <div class="g12" style="align-items:end;margin-bottom:44px">
+          <div class="c7 rv"><h2 data-t="s4Title"></h2></div>
+          <div class="c5 rv"><p class="muted" data-t="s4Sub"></p></div>
+        </div>
+
+        <div class="rv">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.76rem" class="muted">
+            <span data-t="baHint"></span>
+            <span id="ba-pct" class="mono">55 / 45</span>
+          </div>
+          <div class="ba-stage" id="ba-stage" tabindex="0" role="slider" aria-valuemin="6" aria-valuemax="94" aria-valuenow="55">
+            <img src="./public/images/before-cement-cracked.jpg" alt="Aged grey cement interlocking pavers with chalky efflorescence and cracks" />
+            <div class="ba-after" id="ba-after">
+              <img src="./public/images/after-plastone-luxury.jpg" alt="PLASTONE hydrophobic cobalt and terracotta hexagonal interlocking walkway" />
+            </div>
+            <div class="ba-tag l" data-t="baL"></div>
+            <div class="ba-tag r" data-t="baR"></div>
+            <div class="ba-rule" id="ba-rule">
+              <div class="ba-handle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-tabs" id="cmp-tabs" role="tablist"></div>
+
+        <div class="g12" style="padding:44px 0;border-bottom:1px solid var(--border);align-items:start">
+          <div class="c7">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+              <h3 id="cmp-title" style="font-size:1.55rem;font-weight:600"></h3>
+              <span id="cmp-unit" class="mono muted" style="font-size:.74rem"></span>
+            </div>
+            <div style="margin-top:34px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-size:.88rem;font-weight:600" data-t="cmpP"></span>
+                <span id="cmp-pv" class="mono" style="font-size:1.55rem;font-weight:600;color:var(--forest)"></span>
+              </div>
+              <div class="bar-rail"><div id="cmp-pb" class="bar-val bar-p" style="width:54%"></div></div>
+            </div>
+            <div style="margin-top:28px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline" class="muted">
+                <span style="font-size:.88rem" data-t="cmpC"></span>
+                <span id="cmp-cv" class="mono" style="font-size:1.15rem"></span>
+              </div>
+              <div class="bar-rail"><div id="cmp-cb" class="bar-val bar-c" style="width:96%"></div></div>
+            </div>
+            <p id="cmp-dt" class="muted" style="font-size:.78rem;margin-top:22px"></p>
+          </div>
+          <div class="c5" style="border-inline-start:1px solid var(--border);padding-inline-start:clamp(0px,2.5vw,38px)">
+            <span class="mono" style="font-size:.68rem;letter-spacing:.14em;color:var(--terra);text-transform:uppercase" data-t="cmpTkLbl"></span>
+            <div id="cmp-delta" class="mono" style="font-size:clamp(1.65rem,2.8vw,2.4rem);font-weight:500;margin-top:12px;color:var(--forest)"></div>
+            <p id="cmp-tk" class="muted" style="margin-top:14px;font-size:.96rem;line-height:1.8"></p>
+            <p class="muted" style="margin-top:22px;font-size:.72rem;opacity:.8" data-t="labNote"></p>
+          </div>
+        </div>
+
+        <div style="overflow:auto;margin-top:10px" class="rv">
+          <table class="ledger-tbl" id="cmp-tbl"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / PRECISION IMPACT CALCULATOR (OBSIDIAN WORKBENCH) -->
+    <section id="calculator" class="ed-sec obsidian">
+      <div class="wrap">
+        <div class="sec-index mono">
+          <span><strong>05</strong> / <span data-t="s5Tag"></span></span>
+          <span>50 — 10,000 M²</span>
+        </div>
+        <div class="g12" style="align-items:start">
+          <div class="c5 rv">
+            <h2 style="color:#F6F4EF" data-t="s5Title"></h2>
+            <p class="muted" style="margin-top:14px;font-size:.95rem" data-t="s5Sub"></p>
+
+            <div style="margin-top:42px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--dark-border);padding-bottom:12px">
+                <label for="area-in" class="mono" style="font-size:.72rem;letter-spacing:.12em;color:rgba(242,243,245,.6)" data-t="cAreaLbl"></label>
+                <div style="display:inline-flex;align-items:baseline;gap:8px">
+                  <input id="area-in" class="mono" type="number" min="50" max="10000" value="500" oninput="setArea(this.value)" style="width:110px;background:transparent;border:0;color:#F6F4EF;font-size:1.9rem;font-weight:500;text-align:end;outline:none" />
+                  <span class="muted" style="font-size:.82rem" data-t="sqm"></span>
+                </div>
+              </div>
+              <div style="margin-top:22px">
+                <input id="area-rng" class="arch-range" type="range" min="50" max="10000" step="10" value="500" oninput="setArea(this.value)" />
+                <div class="mono" style="display:flex;justify-content:space-between;font-size:.66rem;color:rgba(242,243,245,.45);margin-top:10px">
+                  <span>50</span><span>2,500</span><span>5,000</span><span>10,000 m²</span>
+                </div>
+              </div>
+              <div id="presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px"></div>
+            </div>
+
+            <div style="margin-top:38px;border-top:1px solid var(--dark-border)">
+              <button class="grade-row active" id="g-walk" onclick="setUsage('walkway')">
+                <div><strong style="display:block;font-size:.96rem" data-t="gWalk"></strong><small class="muted" data-t="gWalkSub"></small></div>
+                <span class="mono" style="font-size:.76rem;color:#34D399">40 MM</span>
+              </button>
+              <button class="grade-row" id="g-drive" onclick="setUsage('driveway')">
+                <div><strong style="display:block;font-size:.96rem" data-t="gDrive"></strong><small class="muted" data-t="gDriveSub"></small></div>
+                <span class="mono" style="font-size:.76rem;color:#34D399">60 MM</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="c7 rv" style="transition-delay:.1s">
+            <div class="kpi-grid">
+              <div class="kpi-cell">
+                <span class="mono muted" style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase" data-t="k1"></span>
+                <div id="kv-tiles" class="kpi-num mono" style="color:#F6F4EF">14,000</div>
+                <div class="muted" style="font-size:.76rem;margin-top:8px" data-t="k1s"></div>
+              </div>
+              <div class="kpi-cell">
+                <span class="mono" style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#34D399" data-t="k2"></span>
+                <div id="kv-kg" class="kpi-num mono" style="color:#34D399">9,750 kg</div>
+                <div id="kv-bot" class="muted" style="font-size:.76rem;margin-top:8px"></div>
+              </div>
+              <div class="kpi-cell">
+                <span class="mono muted" style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase" data-t="k3"></span>
+                <div id="kv-tons" class="kpi-num mono" style="color:#F6F4EF">19.0 t</div>
+                <div id="kv-trk" class="muted" style="font-size:.76rem;margin-top:8px"></div>
+              </div>
+              <div class="kpi-cell">
+                <span class="mono muted" style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase" data-t="k4"></span>
+                <div id="kv-co2" class="kpi-num mono" style="color:#F6F4EF">25,200 kg</div>
+                <div class="muted" style="font-size:.76rem;margin-top:8px" data-t="k4s"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding-top:30px">
+              <div>
+                <span class="mono muted" style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase" data-t="kBud"></span>
+                <div id="kv-bud" class="mono" style="font-size:1.45rem;color:#F6F4EF;margin-top:6px"></div>
+                <div class="muted" style="font-size:.72rem;margin-top:4px" data-t="kBudNote"></div>
+              </div>
+              <button class="a-btn a-btn-terra" id="quote-btn" onclick="attachQuote()"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / PURPOSE, VISION & RESEARCH CREDITS -->
+    <section id="values" class="ed-sec">
+      <div class="wrap">
+        <div class="sec-index mono">
+          <span><strong>06</strong> / <span data-t="s6Tag"></span></span>
+          <span>EGYPT &amp; INTERNATIONAL MARKETS</span>
+        </div>
+        <div class="g12" style="margin-bottom:58px">
+          <div class="c6 rv">
+            <span class="mono" style="font-size:.7rem;letter-spacing:.14em;color:var(--forest)" data-t="vLbl"></span>
+            <p style="font-size:clamp(1.15rem,1.75vw,1.45rem);line-height:1.62;margin-top:14px;font-weight:400" data-t="vTxt"></p>
+          </div>
+          <div class="c6 rv" style="transition-delay:.08s">
+            <span class="mono" style="font-size:.7rem;letter-spacing:.14em;color:var(--terra)" data-t="mLbl"></span>
+            <p class="muted" style="font-size:clamp(1.02rem,1.35vw,1.18rem);line-height:1.75;margin-top:14px" data-t="mTxt"></p>
+          </div>
+        </div>
+
+        <div class="hair-grid-3 rv" id="vals-row-1"></div>
+        <div class="hair-grid-3 rv" id="vals-row-2" style="border-top:0"></div>
+
+        <div style="margin-top:34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:.78rem" class="muted rv">
+          <span data-t="rdFootnote"></span>
+          <span class="mono">5.4M TONS/YR · UNIDO 2022</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 07 / MATERIAL BANK SAMPLE BOX & CONTACT DIRECTORY -->
+  <footer id="sample-form" style="padding:clamp(76px,9vw,124px) 0 44px;background:var(--bg-alt);scroll-margin-top:64px">
+    <div class="wrap">
+      <div class="sec-index mono">
+        <span><strong>07</strong> / <span data-t="s7Tag"></span></span>
+        <span>CAIRO, EGYPT</span>
+      </div>
+
+      <div class="g12" style="align-items:start">
+        <div class="c6 rv">
+          <h2 data-t="fTitle"></h2>
+          <p class="muted" style="margin-top:14px;max-width:46ch;font-size:.96rem" data-t="fSub"></p>
+          <div class="curtain zoom-hover" style="aspect-ratio:16/9.6;margin-top:32px;border:1px solid var(--border)">
+            <img src="./public/images/sample-box-real.jpg" alt="PLASTONE physical architectural sample box on honed travertine desk" />
+          </div>
+          <ul id="box-list" style="list-style:none;margin-top:22px;display:grid;gap:7px;font-size:.83rem" class="muted"></ul>
+        </div>
+
+        <div class="c6 rv" style="transition-delay:.08s;background:var(--surface);border:1px solid var(--border);padding:clamp(26px,4vw,48px);border-radius:3px">
+          <form id="req-form" onsubmit="submitForm(event)">
+            <div id="att-bar" class="hidden" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--forest);background:var(--forest-soft);color:var(--forest);font-size:.78rem;font-weight:600;margin-bottom:24px">
+              <span id="att-txt"></span>
+              <button type="button" onclick="clearQuote()">✕</button>
+            </div>
+            <div class="u-field">
+              <label for="in-name" data-t="fName"></label>
+              <input id="in-name" type="text" required oninput="syncWa()" />
+            </div>
+            <div class="u-field">
+              <label for="in-phone" data-t="fPhone"></label>
+              <input id="in-phone" type="tel" class="mono" dir="ltr" required placeholder="+20 10 0000 0000" oninput="syncWa()" />
+            </div>
+            <div class="u-field">
+              <label data-t="fTrack"></label>
+              <div class="seg-mini" style="width:100%;display:grid;grid-template-columns:1fr 1fr">
+                <button type="button" id="ft-b2b" class="active" style="padding:12px" onclick="setFormTrack('b2b')" data-t="fB2B"></button>
+                <button type="button" id="ft-b2c" style="padding:12px" onclick="setFormTrack('b2c')" data-t="fB2C"></button>
+              </div>
+            </div>
+            <p id="f-err" class="hidden" style="color:#b91c1c;font-size:.78rem;font-weight:600;margin-bottom:14px"></p>
+            <div style="display:grid;gap:10px;margin-top:28px">
+              <button type="submit" class="a-btn a-btn-dark" style="width:100%" data-t="fSubmit"></button>
+              <a id="wa-btn" target="_blank" rel="noopener noreferrer" class="a-btn a-btn-line" style="width:100%" data-t="fWa"></a>
+            </div>
+            <p class="muted" style="font-size:.72rem;margin-top:16px" data-t="fPriv"></p>
+          </form>
+
+          <div id="req-done" class="hidden" style="padding:28px 0">
+            <span class="mono" style="font-size:.7rem;letter-spacing:.14em;color:var(--forest)">REGISTERED</span>
+            <h3 style="font-size:1.55rem;margin-top:10px" data-t="fDoneT"></h3>
+            <p class="muted" style="margin-top:10px;font-size:.92rem" data-t="fDoneB"></p>
+            <div id="req-ref" class="mono" style="margin-top:18px;font-size:1.05rem;font-weight:600;color:var(--forest)"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">
+              <a id="wa-done" target="_blank" rel="noopener noreferrer" class="a-btn a-btn-forest" data-t="fWaDone"></a>
+              <button class="a-btn a-btn-line" onclick="resetForm()" data-t="fAgain"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Swiss Monochrome Find Us / Contact Directory -->
+      <div id="contact" style="margin-top:84px;scroll-margin-top:96px" class="rv">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px">
+          <span class="mono muted" style="font-size:.72rem;letter-spacing:.16em" data-t="dirLbl"></span>
+          <a href="mailto:plastone74@gmail.com" class="mono" style="font-size:.88rem;border-bottom:1px solid var(--border-strong);padding-bottom:2px">plastone74@gmail.com</a>
+        </div>
+        <div class="dir-row" id="dir-row"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:42px;font-size:.74rem" class="muted">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="./public/images/plastone-logo-mark.png" alt="PLASTONE" style="height:24px" />
+          <span>© 2026 PLASTONE · <span data-t="tagline"></span></span>
+        </div>
+        <span data-t="labNote"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Technical Datasheet Modal -->
+  <div id="tds-bg" class="modal-bg hidden" onclick="closeTds()">
+    <div id="tds-sheet" class="modal-sheet" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="./public/images/plastone-logo-mark.png" alt="PLASTONE" style="height:34px" />
+          <div>
+            <span class="mono" style="font-size:.66rem;letter-spacing:.14em;color:var(--terra)">DOC-TDS-2026-V1 · PRELIMINARY</span>
+            <h3 style="font-size:1.15rem" data-t="tdsT"></h3>
+          </div>
+        </div>
+        <div class="no-print" style="display:flex;gap:8px">
+          <button class="a-btn a-btn-dark" style="padding:8px 16px;font-size:.76rem" onclick="window.print()" data-t="tdsP"></button>
+          <button class="nav-ico" style="color:var(--ink)" onclick="closeTds()">✕</button>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.78rem;padding:14px 0;border-bottom:1px solid var(--border)" data-t="labNote"></p>
+      <table class="ledger-tbl" id="tds-tbl" style="margin-top:10px"></table>
+      <p class="mono muted" style="font-size:.68rem;margin-top:24px;text-align:center">PLASTONE · Cairo, Egypt · plastone74@gmail.com</p>
+    </div>
+  </div>
+
+  <script>
+    // Verified official PLASTONE links + TODO placeholder WhatsApp number
+    const WA_NUM = '201000000000';
+    const SOCIALS = [
+      { key:'facebook', name:'Facebook', sub:'PLASTONE Page',      url:'https://www.facebook.com/profile.php?id=61594544256505' },
+      { key:'tiktok',   name:'TikTok',   sub:'@plastone74',        url:'https://www.tiktok.com/@plastone74' },
+      { key:'linkedin', name:'LinkedIn', sub:'company/plastone20', url:'https://www.linkedin.com/company/plastone20/' },
+    ];
+    const SVG_IC = {
+      facebook:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1C16.5 3.1 15.5 3 14.3 3c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>',
+      tiktok:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 7.6a4.8 4.8 0 0 1-3.1-1.3 4.8 4.8 0 0 1-1.4-3V3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.7c.3 0 .6.1.9.2V9.7a5.8 5.8 0 0 0-.9-.1 5.7 5.7 0 1 0 5.7 5.7V9.1a7.9 7.9 0 0 0 4.5 1.4V7.6Z"/></svg>',
+      linkedin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM5.2 20V10h3.4v10H5.2Zm5.6 0V10h3.2v1.4h.1c.5-.9 1.6-1.7 3.2-1.7 3.4 0 4.1 2.2 4.1 5.1V20H18v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V20h-3.9Z"/></svg>',
+      whatsapp:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 22l5.4-1.4A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.3a8 8 0 1 1 7 3.9Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.1-.5l-.8-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9a9.1 9.1 0 0 0 3.5 3.1c1.3.6 1.8.6 2.5.5.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.1-.4-.2Z"/></svg>',
+      sun:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      moon:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    };
+
+    const SWATCHES = [
+      { p:'#23497B', s:'#4B7BB2', v:'#C8DAF0', tile:'./public/images/hero-editorial.jpg', scene:'./public/images/hero-cinematic-wide.jpg', ar:'كوبالت أوشن', en:'Cobalt Ocean', dAr:'تعريق رخامي بارز مانع للانزلاق · مثالي للمسابح والفلل', dEn:'Carved marbled relief · Pool decks & signature courtyards' },
+      { p:'#9E3642', s:'#C9522F', v:'#E9B5AC', tile:'./public/images/tile-terracotta-hex.jpg', scene:'./public/images/patio-terracotta-cobalt.jpg', ar:'تيراكوتا قرمزي', en:'Terracotta Crimson', dAr:'ملمس حجري دافئ ثابت تحت الأشعة فوق البنفسجية', dEn:'Warm striated mineral-polymer grain · UV color-locked' },
+      { p:'#4A596B', s:'#7A8CA1', v:'#D5DFE9', tile:'./public/images/tile-slate-hand.jpg', scene:'./public/images/cafe-terrace-slate.jpg', ar:'أردوازي مموّج', en:'Slate Storm', dAr:'مطفي معماري يخفي آثار القهوة والأتربة والإطارات', dEn:'Architectural matte finish · Cafés & urban drives' },
+      { p:'#42634F', s:'#C6A467', v:'#E5DFD2', tile:'./public/images/b2b-puzzle-interlock.jpg', scene:'./public/images/commercial-plaza-wide.jpg', ar:'تيرازو غابات', en:'Forest Terrazzo', dAr:'بلاط بازل متشابك للساحات التجارية والكمبوندات', dEn:'Speckled terrazzo puzzle lock · Commercial plazas' },
+      { p:'#1B4332', s:'#5A8E6B', v:'#F2F4ED', tile:'./public/images/tile-emerald-marble.jpg', scene:'./public/images/after-plastone-luxury.jpg', ar:'زمرد كوارتز', en:'Emerald Quartz', dAr:'انعكاس شمسي مرتفع للمداخل وإطارات اللاندسكيب', dEn:'High-albedo flecked blend · Borders & entrances' },
+    ];
+
+    const CMP = {
+      weight:   { pb:54, cb:96, p:'44 kg/m²', c:'82 kg/m²', ar:{ n:'الوزن', u:'كجم/م² · 40 مم', d:'−46% أخف', tk:'يُقلّص عدد نقلات الشحن للنصف تقريبًا، يخفّف إجهاد فرق التركيب، ويقلل كسر الزوايا والهالك أثناء التنزيل.', dt:'سُمك 40 مم للممرات؛ وفئة 60 مم للسيارات 66 مقابل 128 كجم/م².' }, en:{ n:'Weight', u:'kg/m² · 40 mm', d:'−46% lighter', tk:'Cuts freight truckloads nearly in half, lowers crew fatigue, and sharply reduces corner breakage during unloading.', dt:'40 mm walkway grade; 60 mm vehicular grade averages 66 vs. 128 kg/m².' } },
+      water:    { pb:4,  cb:86, p:'0.2%',     c:'7.5%',     ar:{ n:'امتصاص المياه', u:'% بالوزن · 24 س', d:'شبه صفري', tk:'البنية الكارهة للماء وإضافة السيراميك تمنع التمليح الأبيض ونمو الطحالب وتغلغل بقع الزيوت والقهوة.', dt:'مثالي للمدن الساحلية، محيط حمامات السباحة، ومناطق الري.' }, en:{ n:'Water Uptake', u:'% mass · 24h', d:'Near-zero', tk:'Hydrophobic polymer matrix and crushed ceramic eliminate white efflorescence, moss, and deep oil or coffee staining.', dt:'Engineered for coastal humidity, pool decks, and outdoor hospitality.' } },
+      lifespan: { pb:92, cb:46, p:'40+ yrs',  c:'15–20 yrs',ar:{ n:'العمر الافتراضي', u:'سنوات متوقعة', d:'2× العمر', tk:'تعريقات داخل كامل جسم البلاطة بدون طبقة طلاء سطحية، مع مقاومة عالية للأملاح والتآكل.', dt:'قابل للفك وإعادة الفرم والتصنيع بنسبة 100%.' }, en:{ n:'Lifespan', u:'Projected years', d:'2× service life', tk:'Through-body marbled composition resists salt erosion and spalling, reducing multi-decade replacement cost.', dt:'100% removable and re-grindable in a closed loop.' } },
+      cracking: { pb:94, cb:38, p:'9.4 MPa',  c:'3.8 MPa',  ar:{ n:'مقاومة الكسر', u:'انحناء MPa', d:'2.5× مرونة', tk:'المرونة المجهرية للبوليمر تمتص الصدمات وهبوط التربة الطفيف بدل الانكسار المفاجئ للخرسانة الهشّة.', dt:'دعم هيكلي إضافي بفضل التعاشق الميكانيكي للحواف.' }, en:{ n:'Crack Resistance', u:'Flexural MPa', d:'2.5× resilience', tk:'Micro-ductility absorbs shock loads and minor soil settlement instead of snapping into brittle concrete halves.', dt:'Reinforced by lateral shear transfer across interlocking edges.' } },
+      carbon:   { pb:26, cb:95, p:'−68% CO₂e',c:'Baseline', ar:{ n:'البصمة الكربونية', u:'انبعاثات نسبية', d:'تدوير دائري', tk:'الاستغناء عن كلنكر الأسمنت مع إنقاذ أكثر من 1,080 زجاجة بلاستيك لكل متر مربع يدعم ملفات الـ ESG.', dt:'ترتفع إلى ~1,610 زجاجة (500 مل) لكل م² في سُمك 60 مم.' }, en:{ n:'Carbon Footprint', u:'Relative CO₂e', d:'−68% est.', tk:'Eliminating high-heat Portland cement clinker while diverting 1,080+ bottles per m² delivers measurable ESG credit.', dt:'Scales to ~1,610 equivalent 500 ml bottles per m² at 60 mm.' } },
+    };
+
+    const D = {
+      ar: {
+        tagline:'البلاستيك بمفهوم الحجر',
+        nEvo:'التطوير', nProc:'التصنيع', nSys:'الأنظمة', nCmp:'المقارنة', nCalc:'الحاسبة', nCont:'تواصل', nCta:'اطلب عينة',
+        hKick:'مواد رصف معمارية مستدامة · مصر',
+        hL1:'إنترلوك بمفهوم جديد.', hL2:'أقوى من الأسمنت،', hL3:'مصنوع من البلاستيك المُدوّر.',
+        hSub:'بلاستون تحوّل مخلفات البلاستيك والسيراميك المطحون والرمل إلى وحدات رصف معمارية بتعريقات رخامية فريدة — مُختبَرة حتى 510.2 كيلو نيوتن.',
+        ctaB2B:'للمشاريع والمطورين (B2B)', ctaB2C:'للمنازل والحدائق (B2C)',
+        scenes:['01 / ساحة فيلا','02 / بلازا تجارية','03 / دراسة الخامة'],
+        hl1:'قراءة جهاز الضغط ADR Touch SOLO', hl2:'بلاستيك · سيراميك مطحون · رمل', hl3:'امتصاص المياه المستهدف*', hl4:'أخف من الأسمنت التقليدي*',
+        mq:[['510.2 kN','اختبار ضغط فعلي'],['70 / 15 / 15','خلطة النموذج الثالث'],['5.4M طن','مخلفات بلاستيك سنويًا بمصر'],['< 0.2%','امتصاص مياه مستهدف*'],['−40%','توفير وزن النقل*'],['R11','مقاوم للانزلاق*'],['100%','تدوير مغلق']],
+        s1Tag:'رحلة البحث والتطوير', s1Title:'ثلاث تجارب معملية للوصول إلى الخلطة المثالية.',
+        s1Body:'تُنتج مصر نحو 5.4 مليون طن من مخلفات البلاستيك سنويًا لا يُعاد تدوير سوى 10–15% منها (UNIDO 2022). بدلاً من الحلول الشكلية، اختبرنا ثلاث تركيبات حتى حققنا التوازن بين الجمال والصلابة.',
+        rd:[
+          ['01','التجربة الأولى','100% بلاستيك مُدوّر','حققت مظهرًا جماليًا مميزًا لكنها لم تمنح الصلابة والأمان الكافي للمساحات العامة وحركة الأحمال.','نتيجة مرحلية'],
+          ['02','التجربة الثانية','استبدال كامل للركام بالبلاستيك','استبدال كل الركام بحبيبات بلاستيك أدى لضعف التماسك وتفتت العينة — مما قادنا لإعادة تصميم الرابط.','نتيجة مرحلية'],
+          ['03','الخلطة المعتمدة','70% بلاستيك · 15% سيراميك · 15% رمل','إضافة السيراميك المطحون رفعت مقاومة الخدش وخفّضت الوزن وامتصاص المياه وسجلت 510.2 kN على جهاز الضغط.','النموذج الفائز'],
+        ],
+        s2Tag:'عملية التصنيع', s2Title:'من مخلفات مهملة إلى حجر يتحمّل الأحمال.', s2Sub:'ثلاث مراحل هندسية دقيقة تحوّل تيار البلاستيك المستهلك إلى بلاط متشابك كثيف مقاوم للمناخ القاسي.',
+        steps:[
+          { n:'01', tag:'70 / 15 / 15 FORMULATION', t:'الفرز والخلط والكبس الحراري', d:'تُنظَّف وتُقطَّع مخلفات البلاستيك ثم تُمزج بنسبة 70% مع 15% سيراميك مطحون و15% رمل طبيعي، وتُكبس حراريًا لتشكيل كتلة مصمتة خالية من الفراغات الشعرية.', mv:'70% / 15% / 15%', b:['بدون أسمنت بورتلاندي أو انبعاثات أفران حرق','تعريقات رخامية داخل كامل جسم البلاطة لا تتقشر','خفة وزن ملحوظة بفضل السيراميك المطحون'] },
+          { n:'02', tag:'STRUCTURAL INTERLOCK', t:'هندسة تشابك لتوزيع الأحمال', d:'حواف سداسية (PS-HEX) ومتشابكة (PS-PZL) مصبوبة بدقة تربط الوحدات ميكانيكيًا، فتوزّع أحمال العجلات أفقيًا على كامل الفرشة الرملية دون هبوط.', mv:'9.4 MPa*', b:['تركيب جاف على رمل مدموك بدون مونة','سرعة تنفيذ أعلى بنسبة 35% مقارنة بالأسمنت*','فك وإعادة تركيب أي بلاطة لصيانة المرافق'] },
+          { n:'03', tag:'CLIMATE ENDURANCE', t:'ثبات أمام الشمس والمياه والأملاح', d:'مُهيّأ لصيف مصر الحار ورطوبة الساحل وحمامات السباحة. البنية الكارهة للماء تمنع التمليح الأبيض وتراكم الطحالب وبقع الزيوت.', mv:'UP TO 65°C*', b:['نقش بارز مقاوم للانزلاق بدرجة R11*','تنظيف فوري بالمياه للزيوت والقهوة والأتربة','توصية المرحلة القادمة: اختبار UV لمدة 2,000 ساعة'] },
+        ],
+        lcLbl:'دورة التصنيع الدائرية · 4 مراحل', piezo:'R&D القادم · نظام Piezoelectric لتوليد الكهرباء من خطوات المشاة',
+        lc:[['01','مخلفات البلاستيك','تجميع البلاستيك الاستهلاكي والصناعي'],['02','المعالجة والطحن','فرز وغسل وخلط مع السيراميك والرمل'],['03','وحدات PLASTONE','صب حراري دقيق وكبس هيكلي'],['04','تطبيقات معمارية','فلل، منتجعات، كافيهات ومشاريع كبرى']],
+        s3Tag:'الأنظمة والحلول', s3Title:'مساران واضحان: مواصفات المشاريع ومعرض الخامات.', s3Sub:'اختار المسار المناسب لدورك للاطلاع على البيانات الهندسية أو استكشاف الألوان والنقشات الحقيقية.',
+        tabB2B:'للمشاريع والمطورين', tabB2BSub:'المكاتب الاستشارية، المقاولون، والتطوير العقاري',
+        tabB2C:'للمنازل والحدائق', tabB2CSub:'الفلل، المسابح، والكافيهات الخارجية',
+        s4Tag:'الإثبات الميداني والمقارنة', s4Title:'بلاستون مقابل الإنترلوك الأسمنتي.', s4Sub:'اسحب الخط الفاصل للمقارنة البصرية المباشرة، ثم اختر أي معيار لمراجعة الفرق الهندسي بالأرقام.',
+        baHint:'اسحب المؤشر يمينًا ويسارًا للمقارنة', baL:'PLASTONE · مقاوم للماء', baR:'أسمنت تقليدي · تمليح وشروخ',
+        cmpP:'PLASTONE المعاد تدويره', cmpC:'الإنترلوك الأسمنتي التقليدي', cmpTkLbl:'الخلاصة الهندسية',
+        labNote:'* قراءة 510.2 kN (13.5 kN/s) وخلطة 70/15/15 من دراسة المشروع (يُراجع تحويل kN لـ MPa بمساحة العينة). باقي الأرقام المستهدفة مُعلّمة بـ TODO لحين الاعتماد المعملي النهائي.',
+        s5Tag:'حاسبة المشروع والأثر', s5Title:'احسب كمية البلاط والأثر البيئي لمشروعك.', s5Sub:'حدّد المساحة ونوع التحمّل لحساب عدد الوحدات، وزن البلاستيك المُنقَذ، ووفر الشحن لحظيًا.',
+        cAreaLbl:'المساحة المطلوبة', sqm:'م²',
+        gWalk:'حدائق وممرات مشاة', gWalkSub:'فلل، تراسات ومحيط مسابح · حتى 3.5 طن/م²',
+        gDrive:'مداخل سيارات ومشاريع ثقيلة', gDriveSub:'جراجات، كمبوندات وساحات · حتى 12 طن/م²',
+        k1:'الوحدات التقديرية', k1s:'28 وحدة/م² (يُضاف ~5% للتقطيع)',
+        k2:'البلاستيك المُدوّر', k3:'وفر وزن النقل', k4:'خفض كربوني تقديري*', k4s:'مقابل الإنترلوك الأسمنتي',
+        kBud:'الميزانية التقديرية للتوريد*', kBudNote:'تقدير أولي قابل للتحديث حسب اللون والموقع.',
+        s6Tag:'الرؤية والقيم',
+        vLbl:'01 / رؤيتنا', vTxt:'أن نصبح اسمًا رائدًا في حلول الرصف المستدام عبر تحويل مخلفات البلاستيك إلى منتجات معمارية عالية القيمة بتصاميم مبتكرة وألوان مميزة نحو مستقبل أنظف وأكثر خضرة.',
+        mLbl:'02 / رسالتنا', mTxt:'تحويل البلاستيك المعاد تدويره إلى بلاط إنترلوك فائق الجودة عبر تصنيع مبتكر واستغلال مستدام للموارد وتصاميم جذابة تعكس المسؤولية البيئية.',
+        vals:[['01','الاستدامة','دورات حياة دائرية للموارد وتقليل مدافن المخلفات.'],['02','الابتكار','تطوير التصنيع لتحويل البوليمرات إلى جماليات الحجر.'],['03','الجودة','متانة إنشائية وثبات مواصفات في كل وحدة.'],['04','المسؤولية','التزام واضح تجاه البيئة وأثر إيجابي بالمجتمع.'],['05','التطوير المستمر','تحسين كفاءة الإنتاج وأداء الخامات باستمرار.'],['06','التصميم','هوية معمارية مميزة لكل مساحة خارجية.']],
+        rdFootnote:'بيانات اختبار أولية للنموذج التجريبي · الاعتماد المعملي للدفعات الإنتاجية جارٍ استكماله.',
+        s7Tag:'طلب العينات والتواصل', fTitle:'اطلب صندوق العينات الفعلي.', fSub:'افحص الوزن والملمس المانع للانزلاق والتعريقات الرخامية بنفسك في موقع مشروعك قبل تأكيد الكمية.',
+        box:['عينات حقيقية من بلاط PLASTONE (كوبالت، تيراكوتا، بازل تيرازو)','مقارنة فعلية بين سُمك 40 مم وسُمك 60 مم','بطاقة الألوان وأنماط التركيب والمواصفات الأولية'],
+        fName:'الاسم الكامل', fNamePh:'كريم حسن', fPhone:'رقم الواتساب / الهاتف', fTrack:'مسار الطلب',
+        fB2B:'B2B · مشروع / مطوّر', fB2C:'B2C · منزل / فيلا',
+        fSubmit:'تسجيل طلب صندوق العينات', fWa:'تواصل مباشر عبر واتساب',
+        fPriv:'بدون رسائل مزعجة — يتواصل فريقنا خلال يوم عمل واحد لتأكيد العنوان.',
+        fDoneT:'تم تسجيل طلبك بنجاح.', fDoneB:'أرسل التأكيد الفوري عبر واتساب لأولوية تجهيز صندوق العينات.',
+        fWaDone:'تأكيد عبر واتساب', fAgain:'طلب آخر',
+        dirLbl:'FIND US · الحسابات الرسمية',
+        tdsT:'النشرة الفنية الأولية — PLASTONE', tdsP:'طباعة / حفظ PDF',
+      },
+      en: {
+        tagline:'Plastic. Reimagined as Stone.',
+        nEvo:'R&D', nProc:'Process', nSys:'Systems', nCmp:'Compare', nCalc:'Calculator', nCont:'Find Us', nCta:'Request Sample',
+        hKick:'SUSTAINABLE ARCHITECTURAL PAVING · EGYPT',
+        hL1:'Paving reimagined.', hL2:'Stronger than concrete,', hL3:'built from waste.',
+        hSub:'PLASTONE transforms recycled plastic, crushed ceramic, and natural sand into marbled interlocking paving stones — tested to 510.2 kN peak compression.',
+        ctaB2B:'Projects & Developers (B2B)', ctaB2C:'Homes & Gardens (B2C)',
+        scenes:['01 / Villa Courtyard','02 / Business Plaza','03 / Material Study'],
+        hl1:'ADR Touch SOLO test readout', hl2:'Plastic · Crushed Ceramic · Sand', hl3:'Target water absorption*', hl4:'Lighter than cement interlock*',
+        mq:[['510.2 kN','PEAK LAB READOUT'],['70 / 15 / 15','ITERATION 3 FORMULA'],['5.4M TONS','EGYPT ANNUAL PLASTIC WASTE'],['< 0.2%','TARGET WATER UPTAKE*'],['−40%','FREIGHT WEIGHT SAVED*'],['R11','WET ANTI-SLIP RELIEF*'],['100%','CLOSED-LOOP RECYCLABLE']],
+        s1Tag:'RESEARCH & DEVELOPMENT', s1Title:'Three lab iterations to engineer a structural stone.',
+        s1Body:'Egypt generates roughly 5.4 million metric tons of plastic waste annually, with only 10–15% recycled (UNIDO 2022). Rather than settle for decorative plastic, we tested three composite blends to balance strength, weight, and beauty.',
+        rd:[
+          ['01','Iteration One','100% Recycled Plastic','Delivered striking surface marbling, but lacked the structural rigidity and safety margin required for public walkways.','Early study'],
+          ['02','Iteration Two','Full Aggregate Replacement','Replacing all conventional aggregate with plastic granules weakened cohesion and caused premature crumbling.','Early study'],
+          ['03','Winning Matrix','70% Plastic · 15% Ceramic · 15% Sand','Crushed ceramic adds hardness, lowers unit weight and water uptake, and achieved 510.2 kN on compression testing.','Final blend'],
+        ],
+        s2Tag:'MANUFACTURING PROCESS', s2Title:'From discarded polymer to load-bearing stone.', s2Sub:'Three disciplined engineering stages transform post-consumer waste streams into dense, interlocking outdoor surfaces.',
+        steps:[
+          { n:'01', tag:'70 / 15 / 15 FORMULATION', t:'Sorting, Blending & Hot Compression', d:'Washed recycled plastic (70%) is compounded with crushed ceramic (15%) and natural sand (15%), then hot-compressed into a dense, void-free composite matrix.', mv:'70% / 15% / 15%', b:['Zero Portland cement clinker or kiln emissions','Through-body marbled veining that never peels or flakes','Reduced mass via lightweight ceramic granules'] },
+          { n:'02', tag:'STRUCTURAL INTERLOCK', t:'Mechanical Load-Distribution Geometry', d:'Precision-molded hexagonal (PS-HEX) and puzzle (PS-PZL) edges lock neighboring tiles mechanically, transferring vertical loads laterally across the sand bed.', mv:'9.4 MPa*', b:['Dry-laid on compacted sand — zero wet mortar','Up to 35% faster installation than heavy cement*','Individual units lift cleanly for utility access'] },
+          { n:'03', tag:'CLIMATE ENDURANCE', t:'Built for Extreme Sun, Water & Salt', d:'Formulated for intense Egyptian summers, coastal salinity, and poolside exposure. The hydrophobic body resists salt efflorescence, moss, and oil stains.', mv:'UP TO 65°C*', b:['High-relief R11 wet anti-slip surface grain*','Oil, coffee & dust rinse away with a garden hose','Next certification milestone: 2,000-hour UV test'] },
+        ],
+        lcLbl:'CIRCULAR LIFECYCLE · 4 STAGES', piezo:'NEXT-PHASE R&D · Piezoelectric footstep-to-energy paving',
+        lc:[['01','Plastic Waste','Post-consumer & industrial polymer intake'],['02','Processing','Shredding, washing & ceramic-sand blend'],['03','PLASTONE Units','Precision thermal molding & compaction'],['04','Architecture','Villas, resorts, cafés & civic plazas']],
+        s3Tag:'DUAL-TRACK SYSTEMS', s3Title:'Tailored depth for every decision-maker.', s3Sub:'Switch between engineering specifications for developments and our interactive finish library for homes and hospitality.',
+        tabB2B:'Projects & Developers', tabB2BSub:'Architects, landscape studios & contractors',
+        tabB2C:'Homes & Gardens', tabB2CSub:'Villas, pool decks & outdoor cafés',
+        s4Tag:'FIELD PROOF & COMPARISON', s4Title:'Plastone vs. Traditional Cement.', s4Sub:'Drag the curtain across the identical courtyard walkway, then inspect each metric below.',
+        baHint:'Drag handle left or right to compare', baL:'PLASTONE · Hydrophobic', baR:'Cement · Efflorescence & Cracks',
+        cmpP:'PLASTONE Recycled Composite', cmpC:'Traditional Cement Interlock', cmpTkLbl:'Engineering Takeaway',
+        labNote:'* 510.2 kN readout (13.5 kN/s) & 70/15/15 blend from project research (verify kN-to-MPa conversion with specimen area). Remaining target figures marked TODO pending accredited lab testing.',
+        s5Tag:'IMPACT CALCULATOR', s5Title:'Size your project and circular impact.', s5Sub:'Adjust paving area and load grade to calculate tile count, plastic diverted, and freight saved in real time.',
+        cAreaLbl:'PAVING AREA', sqm:'m²',
+        gWalk:'Garden & Walkway', gWalkSub:'Villas, patios & pools · up to 3.5 t/m²',
+        gDrive:'Heavy Driveway & Commercial', gDriveSub:'Parking, compounds & plazas · up to 12 t/m²',
+        k1:'Estimated Units', k1s:'28 tiles / m² (add ~5% for cuts)',
+        k2:'Plastic Diverted', k3:'Transport Weight Saved', k4:'Est. CO₂e Offset*', k4s:'vs. cement paver baseline',
+        kBud:'Indicative Supply Range*', kBudNote:'Preliminary estimate pending finish, pattern & site location.',
+        s6Tag:'PURPOSE & RESEARCH',
+        vLbl:'01 / VISION', vTxt:'To become a leading name in sustainable paving by transforming plastic waste into high-value architectural stone with distinctive colors and enduring designs.',
+        mLbl:'02 / MISSION', mTxt:'To engineer premium interlocking paving solutions through innovative manufacturing, sustainable resource recovery, and refined aesthetics rooted in environmental responsibility.',
+        vals:[['01','Sustainability','Circular resource life cycles with less landfill dependence.'],['02','Innovation','Advancing manufacturing to turn polymers into stone.'],['03','Quality','Structural integrity and consistency across every unit.'],['04','Responsibility','Accountability for ecological and community impact.'],['05','Improvement','Continuously refining efficiency and material testing.'],['06','Design','Distinctive architectural character in every tile.']],
+        rdFootnote:'Preliminary prototype benchmark data · Batch lab certification in progress.',
+        s7Tag:'SAMPLES & CONTACT', fTitle:'Order a physical sample box.', fSub:'Evaluate real weight, wet-grip texture, and one-of-a-kind marbling directly on your project site before specifying full volume.',
+        box:['Actual PLASTONE cuts — Cobalt Hex, Terracotta Hex & Terrazzo Puzzle','Side-by-side 40 mm and 60 mm thickness edge profiles','Colorways, interlocking pattern card & preliminary datasheet'],
+        fName:'Full Name', fNamePh:'Karim Hassan', fPhone:'WhatsApp / Phone', fTrack:'Track',
+        fB2B:'B2B · Project / Developer', fB2C:'B2C · Home / Villa',
+        fSubmit:'Request Sample Box', fWa:'Message Directly on WhatsApp',
+        fPriv:'No spam. Our team replies within 1 business day to confirm dispatch details.',
+        fDoneT:'Sample request registered.', fDoneB:'Send the instant WhatsApp confirmation below for priority dispatch.',
+        fWaDone:'Confirm on WhatsApp', fAgain:'Submit another',
+        dirLbl:'FIND US · OFFICIAL CHANNELS',
+        tdsT:'Preliminary Technical Datasheet — PLASTONE', tdsP:'Print / Save PDF',
+      }
+    };
+
+    let lang='ar', scene=0, step=0, track='b2b', formTrack='b2b', cmp='weight', swIdx=0, pat='hex', vMode='tile', area=500, usage='walkway', quote=null;
+    const prev={t:14000, k:9750, w:19.0, c:25200};
+
+    /* Scroll progress + Header morph + Gentle Hero Parallax */
+    let rafLock=false;
+    window.addEventListener('scroll',()=>{
+      if(rafLock) return; rafLock=true;
+      requestAnimationFrame(()=>{
+        const y=window.scrollY;
+        const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+        document.getElementById('progress').style.transform=`scaleX(${Math.min(1,y/max)})`;
+        document.getElementById('hdr').classList.toggle('scrolled',y>48);
+        if(y<window.innerHeight*1.15){
+          document.getElementById('hero-media').style.transform=`translate3d(0,${(y*0.18).toFixed(1)}px,0)`;
+        }
+        rafLock=false;
+      });
+    },{passive:true});
+
+    /* Before / After Curtain Drag + Subtle First-View Hint Sweep */
+    const baS=document.getElementById('ba-stage'), baA=document.getElementById('ba-after'), baR=document.getElementById('ba-rule');
+    let baP=55, baDown=false, baHinted=false;
+    function setBA(p){
+      baP=Math.min(94,Math.max(6,p));
+      baA.style.clipPath=`inset(0 ${(100-baP).toFixed(1)}% 0 0)`;
+      baR.style.left=baP.toFixed(1)+'%';
+      baS.setAttribute('aria-valuenow',Math.round(baP));
+      document.getElementById('ba-pct').textContent=`${Math.round(baP)} / ${Math.round(100-baP)}`;
+    }
+    function baEvt(e){ const r=baS.getBoundingClientRect(); setBA(((e.clientX-r.left)/r.width)*100); }
+    baS.addEventListener('pointerdown',e=>{ baDown=true; baS.classList.add('drag'); baS.setPointerCapture(e.pointerId); baEvt(e); });
+    baS.addEventListener('pointermove',e=>{ if(baDown) baEvt(e); });
+    baS.addEventListener('pointerup',()=>{ baDown=false; baS.classList.remove('drag'); });
+    baS.addEventListener('pointercancel',()=>{ baDown=false; baS.classList.remove('drag'); });
+    baS.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') setBA(baP-4); if(e.key==='ArrowRight') setBA(baP+4); });
+    new IntersectionObserver(es=>{
+      if(es[0].isIntersecting && !baHinted && !baDown){
+        baHinted=true; const t0=performance.now();
+        const sweep=now=>{
+          if(baDown) return;
+          const p=Math.min(1,(now-t0)/1200);
+          setBA(55 + Math.sin(p*Math.PI*2)*11*(1-p*0.4));
+          if(p<1) requestAnimationFrame(sweep); else setBA(55);
+        };
+        setTimeout(()=>requestAnimationFrame(sweep),350);
+      }
+    },{threshold:.45}).observe(baS);
+
+    /* Rolling Number Counter */
+    function rollNum(el,from,to,suf,dec=0){
+      const t0=performance.now(), dur=360;
+      const tick=now=>{
+        const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+        el.textContent=(from+(to-from)*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+        if(p<1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function setLang(l){
+      lang=l; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+      document.getElementById('l-ar').classList.toggle('active',l==='ar');
+      document.getElementById('l-en').classList.toggle('active',l==='en');
+      render();
+    }
+    function toggleTheme(){
+      const dk=document.documentElement.classList.toggle('dark');
+      document.getElementById('th-btn').innerHTML=dk?SVG_IC.sun:SVG_IC.moon;
+    }
+    function toggleMob(){ document.getElementById('mob-drawer').classList.toggle('open'); }
+
+    function setScene(i){
+      scene=i;
+      [0,1,2].forEach(k=>document.getElementById('hs-'+k).classList.toggle('active',k===i));
+      renderSceneBtns();
+    }
+    function renderSceneBtns(){
+      document.getElementById('scene-sw').innerHTML=D[lang].scenes.map((lb,i)=>
+        `<button class="sc-btn mono ${i===scene?'active':''}" onclick="setScene(${i})">${lb}</button>`
+      ).join('');
+    }
+    setInterval(()=>setScene((scene+1)%3),6200);
+
+    function hudSvg(i){
+      if(i===0) return `<svg viewBox="0 0 320 44" style="width:100%;height:42px" fill="none"><line x1="0" y1="8" x2="320" y2="8" stroke="rgba(255,255,255,.15)"/><line x1="60" y1="12" x2="260" y2="12" stroke="#E86F4B" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0 0;0 10;0 0" dur="2.4s" repeatCount="indefinite"/></line><rect x="74" y="27" width="172" height="12" fill="rgba(52,211,153,.22)" stroke="#34D399" stroke-width="1"/></svg>`;
+      if(i===1) return `<svg viewBox="0 0 320 44" style="width:100%;height:42px" fill="none"><polygon points="122,7 140,17 140,31 122,41 104,31 104,17" stroke="rgba(255,255,255,.5)" stroke-width="1"/><polygon points="160,7 178,17 178,31 160,41 142,31 142,17" fill="rgba(201,82,47,.32)" stroke="#E86F4B" stroke-width="1.5"/><polygon points="198,7 216,17 216,31 198,41 180,31 180,17" stroke="rgba(255,255,255,.5)" stroke-width="1"/><path d="M144 24 H116 M176 24 H204" stroke="#34D399" stroke-width="1.6"><animate attributeName="opacity" values=".3;1;.3" dur="1.6s" repeatCount="indefinite"/></path></svg>`;
+      return `<svg viewBox="0 0 320 44" style="width:100%;height:42px" fill="none"><circle cx="118" cy="14" r="4" fill="#93c5fd"><animate attributeName="cy" values="6;24;10" dur="2s" repeatCount="indefinite"/></circle><circle cx="202" cy="14" r="4" fill="#fcd34d"/><line x1="40" y1="29" x2="280" y2="29" stroke="#34D399" stroke-width="1.6"/><text x="160" y="41" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="8" font-family="JetBrains Mono,monospace">HYDROPHOBIC SURFACE · &lt; 0.2% TARGET</text></svg>`;
+    }
+
+    function setStep(i){
+      step=i;
+      [0,1,2].forEach(k=>document.getElementById('pimg-'+k).classList.toggle('active',k===i));
+      document.querySelectorAll('.sc-step').forEach((el,k)=>el.classList.toggle('active',k===i));
+      const s=D[lang].steps[i];
+      document.getElementById('hud-tag').textContent=`${s.n} · ${s.tag}`;
+      document.getElementById('hud-val').textContent=s.mv;
+      document.getElementById('hud-svg').innerHTML=hudSvg(i);
+    }
+
+    function mosaicSvg(sw,p){
+      const alt=swIdx===1?'#23497B':'#9E3642';
+      if(p==='puzzle'){
+        let g='';
+        for(let i=0;i<10;i++){const c=i%5,r=Math.floor(i/5),f=(c+r)%2===0?sw.p:sw.s;g+=`<g transform="translate(${c*60},${r*52})"><rect x="1" y="1" width="58" height="50" fill="${f}" stroke="${sw.v}" stroke-opacity=".35"/><circle cx="30" cy="1" r="6" fill="${f}"/><circle cx="59" cy="26" r="6" fill="${f}"/></g>`;}
+        return `<svg viewBox="0 0 300 104" style="width:100%;height:78px;border:1px solid var(--border);margin-top:12px">${g}</svg>`;
+      }
+      let o=''; const rad=19, dx=rad*Math.sqrt(3), dy=rad*1.5;
+      for(let r=0;r<4;r++) for(let c=0;c<10;c++){
+        const cx=c*dx+(r%2?dx/2:0)-4, cy=r*dy+8;
+        const a=p==='dual'?(r+c)%3===0:(r*3+c)%4===0;
+        const f=p==='dual'&&a?alt:a?sw.s:sw.p;
+        const pts=Array.from({length:6},(_,k)=>{const an=(60*k-30)*Math.PI/180;return `${(cx+(rad-1)*Math.cos(an)).toFixed(1)},${(cy+(rad-1)*Math.sin(an)).toFixed(1)}`;}).join(' ');
+        o+=`<polygon points="${pts}" fill="${f}" stroke="${sw.v}" stroke-opacity=".28"/>`;
+      }
+      return `<svg viewBox="0 0 300 104" style="width:100%;height:78px;border:1px solid var(--border);margin-top:12px">${o}</svg>`;
+    }
+
+    function setTrack(t){ track=t; formTrack=t; renderTrack(true); syncFT(); }
+    function jumpTrack(t){ setTrack(t); document.getElementById('systems').scrollIntoView({behavior:'smooth'}); }
+
+    function renderTrack(anim){
+      document.getElementById('t-b2b').classList.toggle('active',track==='b2b');
+      document.getElementById('t-b2c').classList.toggle('active',track==='b2c');
+      const box=document.getElementById('track-stage');
+      if(track==='b2b'){
+        const ms=lang==='ar'
+          ? [['أقصى حمل ضغط فعلي','510.2 kN','بالدراسة 510 كجم/سم² (القياسي 250–550)'],['تركيب الخلطة المعتمدة','70/15/15','بلاستيك · سيراميك مطحون · رمل'],['توفير وزن النقل*','−40%','بفضل خفة البلاستيك والسيراميك'],['سرعة التركيب بالموقع*','+35%','تركيب جاف بدون مونة أسمنتية']]
+          : [['Peak Lab Compression','510.2 kN','Study: 510 kg/cm² (std. 250–550)'],['Composite Mix (Iter. 3)','70/15/15','Plastic · Crushed Ceramic · Sand'],['Transport Weight Saved*','−40%','Lightweight plastic-ceramic matrix'],['On-Site Install Speed*','+35%','Dry-laid, zero wet mortar']];
+        box.innerHTML=`<div class="${anim?'swap-in':''}">
+          <div class="g12" style="align-items:start">
+            <div class="c7">
+              <div class="curtain in zoom-hover" style="aspect-ratio:16/9.4;border:1px solid var(--border)">
+                <img src="./public/images/commercial-plaza-wide.jpg" alt="Contemporary commercial business plaza paved with PLASTONE interlocking terrazzo pavers" />
+              </div>
+              <div class="spec-ledger" style="margin-top:32px">
+                ${ms.map(m=>`<div class="spec-row"><span class="muted" style="font-size:.76rem">${m[0]}</span><div class="spec-num mono">${m[1]}</div><div class="muted" style="font-size:.74rem;margin-top:4px">${m[2]}</div></div>`).join('')}
+              </div>
+            </div>
+            <div class="c5">
+              <h3 style="font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.3;font-weight:600">${lang==='ar'?'شحن أقل، تسليم أسرع، وأثر بيئي موثّق لتقارير الـ ESG.':'Lower freight, faster handovers, and auditable ESG impact.'}</h3>
+              <p class="muted" style="margin-top:12px;font-size:.93rem;line-height:1.78">${lang==='ar'?'مصمم للمطورين العقاريين ومكاتب اللاندسكيب والمقاولين الباحثين عن بديل معماري أخف وزنًا وبمظهر فريد ومواصفات شفافة جاهزة للتوريد التجريبي.':'Engineered for developers, landscape architects, and contractors demanding lighter logistics, distinctive modular finishes, and transparent lab benchmarks.'}</p>
+
+              <!-- 70 / 15 / 15 Hairline Formula Ratio -->
+              <div style="margin-top:28px;padding-block:20px;border-block:1px solid var(--border)">
+                <div style="display:flex;justify-content:space-between;font-size:.74rem;font-weight:600">
+                  <span>${lang==='ar'?'توزيع نسب الخلطة (النموذج 3)':'Composite Weight Ratio (Iter. 3)'}</span>
+                  <span class="mono" style="color:var(--forest)">70 : 15 : 15</span>
+                </div>
+                <div style="display:flex;height:6px;margin-top:10px;direction:ltr;gap:2px">
+                  <div style="width:70%;background:var(--forest)"></div>
+                  <div style="width:15%;background:var(--terra)"></div>
+                  <div style="width:15%;background:var(--border-strong)"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-top:8px" class="muted">
+                  <span>70% ${lang==='ar'?'بلاستيك':'Plastic'}</span>
+                  <span>15% ${lang==='ar'?'سيراميك مطحون':'Ceramic'}</span>
+                  <span>15% ${lang==='ar'?'رمل':'Sand'}</span>
+                </div>
+              </div>
+
+              <!-- Real ADR Touch SOLO Compression Test Readout -->
+              <figure style="margin-top:24px;border:1px solid var(--border);background:var(--surface)">
+                <div style="aspect-ratio:16/9.6;overflow:hidden;background:#0a1222">
+                  <img src="./public/images/lab-test-510kn.jpg" alt="Real ELE ADR Touch SOLO readout showing 510.2 kN at 13.5 kN/sec" style="width:100%;height:100%;object-fit:cover" />
+                </div>
+                <figcaption style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.72rem">
+                  <span class="mono" style="color:var(--forest);font-weight:600">ADR TOUCH SOLO · 510.2 kN</span>
+                  <span class="muted">${lang==='ar'?'معدل تحميل 13.5 kN/s':'Rate 13.5 kN/s · Mode 1'}</span>
+                </figcaption>
+              </figure>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">
+                <button class="a-btn a-btn-dark" onclick="openTds()">${lang==='ar'?'تحميل النشرة الفنية (PDF)':'Download Datasheet (PDF)'}</button>
+                <a href="#sample-form" class="a-btn a-btn-line">${lang==='ar'?'اطلب لوحة عينات':'Request Sample Board'}</a>
+              </div>
+              <p class="muted" style="font-size:.7rem;margin-top:14px">${D[lang].labNote}</p>
+            </div>
+          </div>
+        </div>`;
+      } else {
+        const sw=SWATCHES[swIdx];
+        const gal=[
+          ['./public/images/patio-terracotta-cobalt.jpg', lang==='ar'?'ممر حديقة فيلا':'Villa Garden Walkway', 'Terracotta & Cobalt Hex'],
+          ['./public/images/poolside-ocean-swirl.jpg', lang==='ar'?'منتجع وحمام سباحة':'Resort Poolside Path', 'Cobalt Ocean Swirl'],
+          ['./public/images/cafe-terrace-slate.jpg', lang==='ar'?'تراس كافيه ساحلي':'Coastal Café Terrace', 'Slate Storm Swirl'],
+        ];
+        box.innerHTML=`<div class="${anim?'swap-in':''}">
+          <div class="g12" style="align-items:start">
+            <div class="c7">
+              <div class="curtain in zoom-hover" style="aspect-ratio:16/11;border:1px solid var(--border);position:relative">
+                <img src="${vMode==='tile'?sw.tile:sw.scene}" alt="${sw[lang]}" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px">
+                <div>
+                  <strong style="font-size:.96rem">${sw[lang]}</strong>
+                  <span class="muted" style="font-size:.78rem;display:block">${lang==='ar'?sw.dAr:sw.dEn}</span>
+                </div>
+                <div class="seg-mini">
+                  <button class="${vMode==='tile'?'active':''}" onclick="vMode='tile';renderTrack(false)">${lang==='ar'?'الخامة':'Stone'}</button>
+                  <button class="${vMode==='scene'?'active':''}" onclick="vMode='scene';renderTrack(false)">${lang==='ar'?'مركّبة':'Installed'}</button>
+                </div>
+              </div>
+            </div>
+            <div class="c5">
+              <h3 style="font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.3;font-weight:600">${lang==='ar'?'تعريقات رخامية فريدة.. وملمس مريح للمشي حافيًا.':'Distinctive stone marbling built for barefoot living.'}</h3>
+              <p class="muted" style="margin-top:12px;font-size:.92rem">${lang==='ar'?'لا توجد بلاطتان بنفس التعريقة بالظبط. قاوم البقع والقهوة والزيوت والمياه مع مظهر معماري يدوم عشرات السنين.':'No two recycled-polymer veins repeat. Impervious to coffee, barbecue grease, and poolside splash with effortless hose-down care.'}</p>
+
+              <div style="margin-top:26px">
+                <span class="mono muted" style="font-size:.68rem;letter-spacing:.14em;text-transform:uppercase">${lang==='ar'?'01 / اختار اللون':'01 / SELECT FINISH'}</span>
+                <div class="stone-swatches">
+                  ${SWATCHES.map((x,i)=>`<button class="stone-sw ${i===swIdx?'active':''}" onclick="swIdx=${i};renderTrack(false)"><div class="stone-chip"><img src="${x.tile}" alt="${x[lang]}"/></div><span>${x[lang]}</span></button>`).join('')}
+                </div>
+              </div>
+
+              <div style="margin-top:26px">
+                <span class="mono muted" style="font-size:.68rem;letter-spacing:.14em;text-transform:uppercase">${lang==='ar'?'02 / نمط الرصف':'02 / LAYING PATTERN'}</span>
+                <div class="seg-mini" style="margin-top:10px;display:flex;width:100%">
+                  ${[['hex',lang==='ar'?'سداسي':'Hex'],['puzzle',lang==='ar'?'بازل متشابك':'Puzzle'],['dual',lang==='ar'?'لونين':'Dual-Tone']].map(p=>`<button style="flex:1" class="${pat===p[0]?'active':''}" onclick="pat='${p[0]}';renderTrack(false)">${p[1]}</button>`).join('')}
+                </div>
+                ${mosaicSvg(sw,pat)}
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">
+                <a href="#calculator" class="a-btn a-btn-terra">${lang==='ar'?'احسب مساحتك':'Estimate Your Area'}</a>
+                <a href="#sample-form" class="a-btn a-btn-line">${D[lang].nCta}</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:64px">
+            <div class="mono muted" style="font-size:.7rem;letter-spacing:.16em;margin-bottom:16px">${lang==='ar'?'معرض التطبيقات الخارجية':'OUTDOOR LOOKBOOK'}</div>
+            <div class="g12" style="gap:18px">
+              ${gal.map(g=>`<figure class="c4"><div class="curtain in zoom-hover" style="aspect-ratio:4/3;border:1px solid var(--border)"><img src="${g[0]}" alt="${g[1]}"/></div><figcaption style="margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem"><strong>${g[1]}</strong><span class="muted mono" style="font-size:.68rem">${g[2]}</span></figcaption></figure>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }
+    }
+
+    function renderCmp(){
+      const ks=Object.keys(CMP);
+      document.getElementById('cmp-tabs').innerHTML=ks.map(k=>`<button class="cmp-tab ${k===cmp?'active':''}" onclick="cmp='${k}';renderCmp()">${CMP[k][lang].n}</button>`).join('');
+      const d=CMP[cmp], t=d[lang];
+      document.getElementById('cmp-title').textContent=t.n;
+      document.getElementById('cmp-unit').textContent=t.u;
+      document.getElementById('cmp-pv').textContent=d.p;
+      document.getElementById('cmp-cv').textContent=d.c;
+      document.getElementById('cmp-pb').style.width=d.pb+'%';
+      document.getElementById('cmp-cb').style.width=d.cb+'%';
+      document.getElementById('cmp-dt').textContent=t.dt;
+      document.getElementById('cmp-delta').textContent=t.d;
+      document.getElementById('cmp-tk').textContent=t.tk;
+      document.getElementById('cmp-tbl').innerHTML=`<thead><tr><th>${lang==='ar'?'المعيار':'Metric'}</th><th>PLASTONE*</th><th>${lang==='ar'?'الأسمنتي':'Cement'}</th><th>${lang==='ar'?'الفرق':'Delta'}</th></tr></thead><tbody>`+
+        ks.map(k=>`<tr class="${k===cmp?'active':''}" onclick="cmp='${k}';renderCmp()"><td><strong>${CMP[k][lang].n}</strong></td><td class="mono" style="color:var(--forest);font-weight:600">${CMP[k].p}</td><td class="mono muted">${CMP[k].c}</td><td class="mono" style="font-size:.78rem">${CMP[k][lang].d}</td></tr>`).join('')+`</tbody>`;
+    }
+
+    function setArea(v){
+      area=Math.min(10000,Math.max(50,parseInt(v,10)||50));
+      document.getElementById('area-in').value=area;
+      document.getElementById('area-rng').value=area;
+      renderCalc(true);
+    }
+    function setUsage(u){ usage=u; renderCalc(true); }
+    function renderCalc(roll){
+      const dr=usage==='driveway';
+      const tiles=Math.round(area*28);
+      const kg=Math.round(area*(dr?29:19.5));
+      const bot=Math.round((kg*1000)/18);
+      const tons=Number(((area*(dr?62:38))/1000).toFixed(1));
+      const trk=Math.max(1,Math.round(tons/10));
+      const co2=Math.round(tiles*1.8);
+      const mn=area*(dr?490:360), mx=area*(dr?590:440);
+      document.getElementById('g-walk').classList.toggle('active',!dr);
+      document.getElementById('g-drive').classList.toggle('active',dr);
+      document.getElementById('presets').innerHTML=[100,250,500,1500,5000,10000].map(p=>`<button class="preset-chip mono ${area===p?'active':''}" onclick="setArea(${p})">${p.toLocaleString()} m²</button>`).join('');
+      if(roll){
+        rollNum(document.getElementById('kv-tiles'),prev.t,tiles,'',0);
+        rollNum(document.getElementById('kv-kg'),prev.k,kg,' kg',0);
+        rollNum(document.getElementById('kv-tons'),prev.w,tons,' t',1);
+        rollNum(document.getElementById('kv-co2'),prev.c,co2,' kg',0);
+      } else {
+        document.getElementById('kv-tiles').textContent=tiles.toLocaleString('en-US');
+        document.getElementById('kv-kg').textContent=kg.toLocaleString('en-US')+' kg';
+        document.getElementById('kv-tons').textContent=tons.toFixed(1)+' t';
+        document.getElementById('kv-co2').textContent=co2.toLocaleString('en-US')+' kg';
+      }
+      prev.t=tiles; prev.k=kg; prev.w=tons; prev.c=co2;
+      document.getElementById('kv-bot').textContent=`≈ ${bot.toLocaleString('en-US')} ${lang==='ar'?'زجاجة 500 مل':'eq. 500 ml bottles'}`;
+      document.getElementById('kv-trk').textContent=lang==='ar'?`~${trk} نقلة شاحنة (10 طن) أقل*`:`~${trk} fewer 10-ton truckloads*`;
+      document.getElementById('kv-bud').textContent=`${mn.toLocaleString('en-US')} – ${mx.toLocaleString('en-US')} ${lang==='ar'?'ج.م':'EGP'}`;
+      document.getElementById('quote-btn').textContent=lang==='ar'?`اطلب عرض سعر لـ ${area.toLocaleString('en-US')} م² ↗`:`Get Quote for ${area.toLocaleString('en-US')} m² ↗`;
+    }
+
+    function attachQuote(){
+      quote={area,mm:usage==='driveway'?60:40};
+      formTrack=(area>=500||usage==='driveway')?'b2b':'b2c';
+      syncFT(); renderAtt();
+      document.getElementById('sample-form').scrollIntoView({behavior:'smooth'});
+    }
+    function clearQuote(){ quote=null; renderAtt(); }
+    function renderAtt(){
+      const b=document.getElementById('att-bar');
+      if(quote){ b.classList.remove('hidden'); document.getElementById('att-txt').textContent=lang==='ar'?`المساحة المرفقة: ${quote.area.toLocaleString('en-US')} م² (${quote.mm} مم)`:`Attached: ${quote.area.toLocaleString('en-US')} m² (${quote.mm} mm)`; }
+      else b.classList.add('hidden');
+      syncWa();
+    }
+    function setFormTrack(t){ formTrack=t; syncFT(); syncWa(); }
+    function syncFT(){
+      document.getElementById('ft-b2b').classList.toggle('active',formTrack==='b2b');
+      document.getElementById('ft-b2c').classList.toggle('active',formTrack==='b2c');
+    }
+    function waHref(ref){
+      const nm=(document.getElementById('in-name')?.value||'').trim();
+      const ph=(document.getElementById('in-phone')?.value||'').trim();
+      const q=quote?` | ${quote.area} m² (${quote.mm}mm)`:'';
+      const txt=lang==='ar'
+        ? `مرحبًا PLASTONE، أرغب في طلب صندوق العينات الفعلي.${ref?' رقم: '+ref:''}${nm?' | '+nm:''}${ph?' | '+ph:''} | ${formTrack.toUpperCase()}${q}`
+        : `Hello PLASTONE, I would like to request a physical sample box.${ref?' Ref: '+ref:''}${nm?' | '+nm:''}${ph?' | '+ph:''} | ${formTrack.toUpperCase()}${q}`;
+      return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(txt)}`;
+    }
+    function syncWa(){ const a=document.getElementById('wa-btn'); if(a) a.href=waHref(); }
+    function submitForm(e){
+      e.preventDefault();
+      const nm=document.getElementById('in-name').value.trim();
+      const ph=document.getElementById('in-phone').value.replace(/\D/g,'');
+      const er=document.getElementById('f-err');
+      if(nm.length<2){ er.textContent=lang==='ar'?'يرجى كتابة الاسم.':'Please enter your name.'; er.classList.remove('hidden'); return; }
+      if(ph.length<8){ er.textContent=lang==='ar'?'يرجى كتابة رقم هاتف أو واتساب صحيح.':'Please enter a valid phone number.'; er.classList.remove('hidden'); return; }
+      er.classList.add('hidden');
+      const ref='PS-'+Math.floor(100000+Math.random()*900000);
+      document.getElementById('req-ref').textContent=ref;
+      document.getElementById('wa-done').href=waHref(ref);
+      document.getElementById('req-form').classList.add('hidden');
+      document.getElementById('req-done').classList.remove('hidden');
+    }
+    function resetForm(){
+      document.getElementById('req-form').reset();
+      document.getElementById('req-form').classList.remove('hidden');
+      document.getElementById('req-done').classList.add('hidden');
+    }
+
+    function openTds(){ document.getElementById('tds-bg').classList.remove('hidden'); }
+    function closeTds(){ document.getElementById('tds-bg').classList.add('hidden'); }
+
+    let stepIo;
+    function observeSteps(){
+      if(stepIo) stepIo.disconnect();
+      stepIo=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) setStep(Number(en.target.dataset.s)); }),{rootMargin:'-40% 0px -40% 0px'});
+      document.querySelectorAll('.sc-step').forEach(el=>stepIo.observe(el));
+    }
+
+    function render(){
+      const t=D[lang];
+      document.getElementById('th-btn').innerHTML=document.documentElement.classList.contains('dark')?SVG_IC.sun:SVG_IC.moon;
+      document.querySelectorAll('[data-t]').forEach(el=>{ const k=el.getAttribute('data-t'); if(t[k]!==undefined) el.textContent=t[k]; });
+      document.getElementById('in-name').placeholder=t.fNamePh;
+      renderSceneBtns();
+
+      const mqH=t.mq.map(x=>`<span class="mq-el" dir="${lang==='ar'?'rtl':'ltr'}"><span class="mq-num mono">${x[0]}</span><span class="mq-txt">${x[1]}</span><span class="mq-sep"></span></span>`).join('');
+      document.getElementById('mq-track').innerHTML=`<div class="mq-grp">${mqH}</div><div class="mq-grp" aria-hidden="true">${mqH}</div>`;
+
+      document.getElementById('rd-grid').innerHTML=t.rd.map((r,i)=>`
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="mono" style="font-size:.72rem;color:${i===2?'var(--terra)':'var(--muted)'}">${r[0]} · ${r[1]}</span>
+            <span class="mono" style="font-size:.66rem;color:${i===2?'var(--forest)':'var(--muted)'};font-weight:600">${r[4]}</span>
+          </div>
+          <h3 style="font-size:1.18rem;font-weight:600;margin-top:16px">${r[2]}</h3>
+          <p class="muted" style="font-size:.88rem;margin-top:10px;line-height:1.72">${r[3]}</p>
+        </div>`).join('');
+
+      document.getElementById('sc-steps').innerHTML=t.steps.map((s,i)=>`
+        <article class="sc-step ${i===step?'active':''}" data-s="${i}" onclick="setStep(${i})">
+          <div style="display:flex;justify-content:space-between;font-size:.7rem" class="mono">
+            <span style="color:var(--terra)">${s.n} / 03 · ${s.tag}</span>
+            <span style="color:#34D399">${s.mv}</span>
+          </div>
+          <h3>${s.t}</h3>
+          <p>${s.d}</p>
+          <ul class="sc-bullets">${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+        </article>`).join('');
+      setStep(step);
+      observeSteps();
+
+      document.getElementById('lc-row').innerHTML=t.lc.map(x=>`<div><span class="mono" style="font-size:.7rem;color:var(--terra)">${x[0]}</span><div style="font-size:.96rem;font-weight:600;margin-top:8px;color:#F6F4EF">${x[1]}</div><div class="muted" style="font-size:.78rem;margin-top:4px">${x[2]}</div></div>`).join('');
+
+      renderTrack(false);
+      renderCmp();
+      renderCalc(false);
+
+      document.getElementById('vals-row-1').innerHTML=t.vals.slice(0,3).map(v=>`<div><span class="mono" style="font-size:.7rem;color:var(--terra)">${v[0]}</span><h3 style="font-size:1.08rem;font-weight:600;margin-top:10px">${v[1]}</h3><p class="muted" style="font-size:.86rem;margin-top:6px">${v[2]}</p></div>`).join('');
+      document.getElementById('vals-row-2').innerHTML=t.vals.slice(3,6).map(v=>`<div><span class="mono" style="font-size:.7rem;color:var(--terra)">${v[0]}</span><h3 style="font-size:1.08rem;font-weight:600;margin-top:10px">${v[1]}</h3><p class="muted" style="font-size:.86rem;margin-top:6px">${v[2]}</p></div>`).join('');
+
+      document.getElementById('box-list').innerHTML=t.box.map(x=>`<li style="display:flex;gap:10px"><span class="mono" style="color:var(--terra)">—</span><span>${x}</span></li>`).join('');
+      renderAtt();
+
+      document.getElementById('dir-row').innerHTML=
+        SOCIALS.map(s=>`<a class="dir-link" href="${s.url}" target="_blank" rel="noopener noreferrer"><div style="display:flex;align-items:center;gap:12px"><span>${SVG_IC[s.key]}</span><div><strong style="display:block;font-size:.88rem">${s.name}</strong><span class="mono muted" style="font-size:.68rem">${s.sub}</span></div></div><span class="d-arrow mono">↗</span></a>`).join('')+
+        `<a class="dir-link" href="${waHref()}" target="_blank" rel="noopener noreferrer"><div style="display:flex;align-items:center;gap:12px"><span>${SVG_IC.whatsapp}</span><div><strong style="display:block;font-size:.88rem">WhatsApp</strong><span class="muted" style="font-size:.7rem">${lang==='ar'?'تواصل فوري':'Direct chat'}</span></div></div><span class="d-arrow mono">↗</span></a>`;
+
+      const tdsRows=[
+        [lang==='ar'?'أقصى حمل ضغط (ADR Touch SOLO)':'Peak Compression (ADR Touch SOLO)','510.2 kN','Mode 1 · 13.5 kN/sec'],
+        [lang==='ar'?'إجهاد الكسر بالدراسة':'Reported Stress (Study)','510 kg/cm²*','Std. 250–550 (verify area)'],
+        [lang==='ar'?'تركيب الخلطة المعتمدة':'Composite Formula (Iter. 3)','70% / 15% / 15%','Plastic · Ceramic · Sand'],
+        [lang==='ar'?'مقاومة الانحناء*':'Flexural Strength*','9.4 MPa*','EN 1338 Split (Target)'],
+        [lang==='ar'?'مقاومة الانزلاق (رطب)*':'Wet Slip Resistance*','R11 / PTV ≥ 45*','DIN 51130 (Target)'],
+        [lang==='ar'?'الأبعاد (PS-HEX / PS-PZL)':'Module Sizes','40 / 60 mm','~28 units / m²'],
+        [lang==='ar'?'امتصاص المياه (24 س)*':'24h Water Absorption*','< 0.2%*','ASTM C140 (Target)'],
+        [lang==='ar'?'البلاستيك المُدوّر / م²*':'Recycled Plastic / m²*','19.5 – 29 kg*','Post-consumer polymers'],
+      ];
+      document.getElementById('tds-tbl').innerHTML=tdsRows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td class="mono" style="color:var(--forest);font-weight:600">${r[1]}</td><td class="muted">${r[2]}</td></tr>`).join('');
+    }
+
+    /* Observe text & image curtain reveals */
+    const rvIo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rvIo.unobserve(e.target); } }),{threshold:.12});
+    document.querySelectorAll('.rv,.curtain').forEach(el=>rvIo.observe(el));
+
+    render();
+  </script>
+</body>
+</html>
