@@ -62,6 +62,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${ibmArabic.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <meta name="google-site-verification" content="QNeAhgpj08CgwHzQjV-PdFKGfuuoZ6-TGQxmKGrrapM" />
         <JsonLd />
       </head>
       <body className="min-h-screen bg-bg font-sans text-ink antialiased selection:bg-terracotta/20 selection:text-ink">
