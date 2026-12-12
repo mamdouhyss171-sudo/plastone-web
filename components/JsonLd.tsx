@@ -22,6 +22,7 @@ export function JsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
+      telephone: SITE_CONFIG.phoneE164,
       email: SITE_CONFIG.contactEmail,
       availableLanguage: ["English", "Arabic"],
     },

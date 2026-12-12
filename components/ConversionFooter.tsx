@@ -10,6 +10,7 @@ import {
   MapPin,
   MessageCircle,
   Package,
+  Phone,
   Send,
   X,
 } from "lucide-react";
@@ -40,18 +41,27 @@ export function ConversionFooter({
     setTrack(selectedTrack);
   }, [selectedTrack]);
 
-  const buildWhatsappHref = (refCode?: string) => {
+  const buildOrderMessage = (refCode?: string) => {
     const trackLabel = track === "b2b" ? "B2B (Project/Developer)" : "B2C (Home/Garden)";
     const quoteLine = quoteDraft
       ? locale === "ar"
         ? `\nالمساحة: ${quoteDraft.area.toLocaleString("en-US")} م² (${quoteDraft.usage === "driveway" ? "60 مم - سيارات" : "40 مم - حدائق وممرات"})`
         : `\nArea: ${quoteDraft.area.toLocaleString("en-US")} m² (${quoteDraft.usage === "driveway" ? "60 mm Heavy Driveway" : "40 mm Garden/Walkway"})`
       : "";
-    const msg =
+    return locale === "ar"
+      ? `مرحبًا فريق PLASTONE 👋\nأرغب في طلب صندوق عينات / عرض سعر.${refCode ? `\nرقم الطلب: ${refCode}` : ""}${name.trim() ? `\nالاسم: ${name.trim()}` : ""}${phone.trim() ? `\nالهاتف: ${phone.trim()}` : ""}\nالفئة: ${trackLabel}${quoteLine}`
+      : `Hello PLASTONE team 👋\nI would like to order a physical sample box / quotation.${refCode ? `\nRef: ${refCode}` : ""}${name.trim() ? `\nName: ${name.trim()}` : ""}${phone.trim() ? `\nPhone: ${phone.trim()}` : ""}\nTrack: ${trackLabel}${quoteLine}`;
+  };
+
+  const buildWhatsappHref = (refCode?: string) =>
+    `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage(refCode))}`;
+
+  const buildEmailHref = (refCode?: string) => {
+    const subject =
       locale === "ar"
-        ? `مرحبًا فريق PLASTONE 👋\nأرغب في طلب صندوق عينات فعلي.${refCode ? `\nرقم الطلب: ${refCode}` : ""}${name.trim() ? `\nالاسم: ${name.trim()}` : ""}${phone.trim() ? `\nالهاتف: ${phone.trim()}` : ""}\nالفئة: ${trackLabel}${quoteLine}`
-        : `Hello PLASTONE team 👋\nI would like to order a physical sample box.${refCode ? `\nRef: ${refCode}` : ""}${name.trim() ? `\nName: ${name.trim()}` : ""}${phone.trim() ? `\nPhone: ${phone.trim()}` : ""}\nTrack: ${trackLabel}${quoteLine}`;
-    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        ? `طلب عينات / عرض سعر PLASTONE${refCode ? ` (${refCode})` : ""}`
+        : `PLASTONE Sample Box / Order Request${refCode ? ` (${refCode})` : ""}`;
+    return `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildOrderMessage(refCode))}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -161,16 +171,34 @@ export function ConversionFooter({
                     </span>
                   </div>
 
-                  <div className="mt-6 flex w-full flex-col gap-3 sm:flex-row">
-                    <a
-                      href={buildWhatsappHref(submittedRef)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-[#0F1115] transition-all hover:brightness-105"
+                  <div className="mt-6 flex w-full flex-col gap-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <a
+                        href={buildWhatsappHref(submittedRef)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-[#0F1115] transition-all hover:brightness-105"
+                      >
+                        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{t.footer.form.whatsappAfter}</span>
+                      </a>
+                      <a
+                        href={buildEmailHref(submittedRef)}
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white transition-all hover:brightness-110 dark:text-[#0F1115]"
+                      >
+                        <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>
+                          {locale === "ar" ? "إرسال عبر الإيميل" : "Send via Email"}
+                        </span>
+                      </a>
+                    </div>
+                    <div
+                      className="font-tech flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg px-3.5 py-2 text-[11px] text-muted"
+                      dir="ltr"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      <span>{t.footer.form.whatsappAfter}</span>
-                    </a>
+                      <span>WhatsApp / Tel: {SITE_CONFIG.phoneDisplay}</span>
+                      <span>{SITE_CONFIG.contactEmail}</span>
+                    </div>
                     <button
                       type="button"
                       onClick={() => {
@@ -178,7 +206,7 @@ export function ConversionFooter({
                         setName("");
                         setPhone("");
                       }}
-                      className="rounded-xl border border-border bg-bg px-4 py-3 text-xs font-semibold text-ink hover:border-terracotta"
+                      className="w-full rounded-xl border border-border bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:border-terracotta"
                     >
                       {t.footer.form.sendAnother}
                     </button>
@@ -294,7 +322,7 @@ export function ConversionFooter({
                     </p>
                   )}
 
-                  {/* Submit + Direct WhatsApp */}
+                  {/* Submit + Direct WhatsApp & Email */}
                   <div className="space-y-2.5 pt-1">
                     <button
                       type="submit"
@@ -304,15 +332,32 @@ export function ConversionFooter({
                       <span>{t.footer.form.submitBtn}</span>
                     </button>
 
-                    <a
-                      href={buildWhatsappHref()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-forest/35 bg-forest-soft px-5 py-3 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-white dark:hover:text-[#0F1115]"
-                    >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      <span>{t.footer.form.whatsappBtn}</span>
-                    </a>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      <a
+                        href={buildWhatsappHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-forest/35 bg-forest-soft px-4 py-3 text-xs font-semibold text-forest transition-colors hover:bg-forest hover:text-white dark:hover:text-[#0F1115]"
+                      >
+                        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>
+                          {locale === "ar"
+                            ? `واتساب (${SITE_CONFIG.phoneDisplay})`
+                            : `WhatsApp (${SITE_CONFIG.phoneDisplay})`}
+                        </span>
+                      </a>
+                      <a
+                        href={buildEmailHref()}
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-bg px-4 py-3 text-xs font-semibold text-ink transition-colors hover:border-terracotta hover:text-terracotta"
+                      >
+                        <Mail className="h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
+                        <span>
+                          {locale === "ar"
+                            ? "إرسال الطلب بالإيميل"
+                            : "Order via Email"}
+                        </span>
+                      </a>
+                    </div>
                   </div>
 
                   <p className="text-[11px] leading-relaxed text-muted">
@@ -340,14 +385,24 @@ export function ConversionFooter({
                   : "Connect with PLASTONE everywhere"}
               </h3>
             </div>
-            <a
-              href={`mailto:${SITE_CONFIG.contactEmail}`}
-              className="font-tech inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-terracotta hover:text-terracotta"
-              dir="ltr"
-            >
-              <Mail className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-              <span>{SITE_CONFIG.contactEmail}</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`tel:${SITE_CONFIG.phoneE164}`}
+                className="font-tech inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-forest hover:text-forest"
+                dir="ltr"
+              >
+                <Phone className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
+                <span>{SITE_CONFIG.phoneDisplay}</span>
+              </a>
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="font-tech inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-terracotta hover:text-terracotta"
+                dir="ltr"
+              >
+                <Mail className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                <span>{SITE_CONFIG.contactEmail}</span>
+              </a>
+            </div>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -394,8 +449,8 @@ export function ConversionFooter({
                 </span>
                 <div className="min-w-0">
                   <div className="truncate text-xs font-bold">WhatsApp</div>
-                  <div className="truncate text-[10px] opacity-80">
-                    {locale === "ar" ? "رد فوري" : "Direct chat"}
+                  <div className="font-tech truncate text-[10px] opacity-85" dir="ltr">
+                    {SITE_CONFIG.phoneDisplay}
                   </div>
                 </div>
               </div>
@@ -486,9 +541,22 @@ export function ConversionFooter({
                 </a>
               ))}
             </div>
-            <p className="font-tech mt-4 text-xs text-muted" dir="ltr">
-              {SITE_CONFIG.contactEmail}
-            </p>
+            <div className="font-tech mt-4 flex flex-col gap-1.5 text-xs text-muted" dir="ltr">
+              <a
+                href={`tel:${SITE_CONFIG.phoneE164}`}
+                className="inline-flex items-center gap-1.5 hover:text-forest"
+              >
+                <Phone className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
+                <span>{SITE_CONFIG.phoneDisplay}</span>
+              </a>
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="inline-flex items-center gap-1.5 hover:text-terracotta"
+              >
+                <Mail className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                <span>{SITE_CONFIG.contactEmail}</span>
+              </a>
+            </div>
           </div>
         </div>
 
