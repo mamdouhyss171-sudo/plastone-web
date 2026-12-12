@@ -28,8 +28,9 @@ export interface ComparisonMetricData {
 export const SITE_CONFIG = {
   brandName: "PLASTONE",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://plastone-web.vercel.app",
-  // TODO: Replace with official verified WhatsApp business number (international format, digits only)
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "201000000000",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "201224449873",
+  phoneDisplay: "01224449873",
+  phoneE164: "+201224449873",
   contactEmail: "plastone74@gmail.com",
   locationEn: "Cairo, Egypt · Serving Egypt & International Markets",
   locationAr: "القاهرة، مصر · نخدم السوق المصري والأسواق الدولية",
